@@ -4,7 +4,18 @@
   "builds": [
     {
       "src": "server.js",
-      "use": "@vercel/node"
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "index.html",
+          "admin.html",
+          "resume.html",
+          "*.js",
+          "css/**",
+          "js/**",
+          "screenshots/**"
+        ]
+      }
     }
   ],
   "routes": [
