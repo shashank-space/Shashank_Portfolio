@@ -87,6 +87,12 @@ const BLOCKED_STATIC_PREFIXES = ["/data/", "/lib/", "/.env", "/server.js", "/pac
 const DEFAULT_DB = {
     visits: 0,
     projectLikes: {
+        "amdox-erp": 0,
+        "ar-face-filters": 0,
+        "social-platform": 0,
+        "blogging-platform": 0,
+        "ecommerce-react": 0,
+        "task-api-mongodb": 0,
         portfolio: 0,
         "task-manager": 0,
         "weather-dashboard": 0,

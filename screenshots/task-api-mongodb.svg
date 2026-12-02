@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070b12"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="54" y="48" width="692" height="404" rx="18" fill="#111827" stroke="rgba(255,255,255,0.1)"/>
+  <!-- Terminal Header -->
+  <circle cx="84" cy="76" r="6" fill="#ef4444"/>
+  <circle cx="104" cy="76" r="6" fill="#f59e0b"/>
+  <circle cx="124" cy="76" r="6" fill="#10b981"/>
+  <text x="154" y="81" fill="#94a3b8" font-family="monospace" font-size="13">task-management-api-mongodb · REST + JWT</text>
+  <!-- Endpoint Rows -->
+  <rect x="80" y="112" width="640" height="52" rx="10" fill="#1e293b"/>
+  <rect x="96" y="125" width="72" height="26" rx="6" fill="rgba(16,185,129,0.2)"/>
+  <text x="132" y="143" text-anchor="middle" fill="#10b981" font-family="monospace" font-weight="700" font-size="12">POST</text>
+  <text x="188" y="143" fill="#f8fafc" font-family="monospace" font-size="14">/api/v1/auth/login</text>
+  <text x="530" y="143" fill="#22d3ee" font-family="monospace" font-size="12">200 OK · JWT Issued</text>
+
+  <rect x="80" y="178" width="640" height="52" rx="10" fill="#1e293b"/>
+  <rect x="96" y="191" width="72" height="26" rx="6" fill="rgba(34,211,238,0.2)"/>
+  <text x="132" y="209" text-anchor="middle" fill="#22d3ee" font-family="monospace" font-weight="700" font-size="12">GET</text>
+  <text x="188" y="209" fill="#f8fafc" font-family="monospace" font-size="14">/api/v1/tasks?page=1&amp;sort=-priority</text>
+  <text x="530" y="209" fill="#a855f7" font-family="monospace" font-size="12">Paginated · Filtered</text>
+
+  <rect x="80" y="244" width="640" height="52" rx="10" fill="#1e293b"/>
+  <rect x="96" y="257" width="72" height="26" rx="6" fill="rgba(168,85,247,0.2)"/>
+  <text x="132" y="275" text-anchor="middle" fill="#c084fc" font-family="monospace" font-weight="700" font-size="12">PATCH</text>
+  <text x="188" y="275" fill="#f8fafc" font-family="monospace" font-size="14">/api/v1/tasks/:id</text>
+  <text x="530" y="275" fill="#10b981" font-family="monospace" font-size="12">Mongoose Schema</text>
+
+  <rect x="80" y="318" width="640" height="106" rx="12" fill="#0b0f1a" stroke="rgba(34,211,238,0.25)"/>
+  <text x="102" y="346" fill="#22d3ee" font-family="monospace" font-size="12">{ "ok": true, "meta": { "page": 1, "limit": 10, "total": 42 },</text>
+  <text x="102" y="370" fill="#a855f7" font-family="monospace" font-size="12">  "stack": ["Node.js", "Express", "MongoDB", "JWT"],</text>
+  <text x="102" y="394" fill="#10b981" font-family="monospace" font-size="12">  "security": "Bearer Auth + Role Middleware" }</text>
+</svg>

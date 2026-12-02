@@ -26,6 +26,8 @@ function applyTheme(theme) {
     if (themeColorMeta) {
         themeColorMeta.setAttribute("content", isDark ? "#09090b" : "#f8fafc");
     }
+
+    window.dispatchEvent(new CustomEvent("themechange", { detail: { theme } }));
 }
 
 function getInitialTheme() {
@@ -206,10 +208,12 @@ filterButtons.forEach((button) => {
         button.classList.add("is-active");
 
         projectCards.forEach((card) => {
-            const category = card.getAttribute("data-category");
-            const shouldShow = filter === "all" || category === filter;
+            const categories = (card.getAttribute("data-category") || "").split(/\s+/);
+            const shouldShow = filter === "all" || categories.includes(filter);
             card.classList.toggle("is-hidden", !shouldShow);
         });
+
+        window.dispatchEvent(new CustomEvent("projectsfiltered", { detail: { filter } }));
     });
 });
 

@@ -4,15 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Shashank Shekhar Prakash — B.Tech CSE student and Front-End / Full-Stack Web Developer crafting responsive, accessible, and high-craft web applications.">
+    <meta name="description" content="Portfolio of Shashank Shekhar Prakash — Web Developer and CS student (CGPA 8.39) building MERN stack, Next.js, REST API, and real-time Socket.IO applications.">
     <meta name="theme-color" content="#09090b">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Shashank Shekhar Prakash — Web Developer Portfolio">
-    <meta property="og:description" content="Explore selected web applications, interactive UI engineering, and full-stack projects by Shashank Shekhar Prakash.">
+    <meta property="og:title" content="Shashank Shekhar Prakash — Full-Stack Web Developer Portfolio">
+    <meta property="og:description" content="Explore full-stack MERN, Next.js, REST API, and real-time web applications by Shashank Shekhar Prakash.">
     <meta property="og:type" content="website">
 
-    <title>Shashank Shekhar Prakash — Creative Web Developer</title>
+    <title>Shashank Shekhar Prakash — Full-Stack Web Developer</title>
 
     <!-- Inline SVG Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='700' font-size='28'%3ES%3C/text%3E%3C/svg%3E">
@@ -20,7 +20,7 @@
     <!-- Preconnect & Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 
     <!-- Prevent Theme Flash Before Paint -->
     <script>
@@ -39,10 +39,14 @@
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/3d-portfolio.css">
 </head>
 
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Full-Viewport Interactive 3D WebGL Background -->
+    <canvas id="bg-3d-canvas" class="bg-3d-canvas" aria-hidden="true"></canvas>
 
     <!-- Scroll Progress Bar -->
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -69,6 +73,9 @@
                 </li>
                 <li class="navigation-item">
                     <a href="#skills-section">Skills</a>
+                </li>
+                <li class="navigation-item">
+                    <a href="#experience-section">Experience</a>
                 </li>
                 <li class="navigation-item">
                     <a href="#projects-section">Projects</a>
@@ -121,22 +128,22 @@
                     <div class="hero-badges">
                         <span class="status-pill">
                             <span class="status-dot" aria-hidden="true"></span>
-                            Available for Opportunities
+                            Available for Web Developer Internships
                         </span>
                         <span class="greeting-pill" id="dynamic-greeting">Welcome</span>
                     </div>
 
                     <h1 class="hero-title">
-                        Crafting <span class="gradient-text">high-craft</span> web experiences &amp; interactive interfaces.
+                        Building scalable <span class="gradient-text">MERN &amp; Next.js</span> systems &amp; real-time web apps.
                     </h1>
 
                     <p class="hero-subtitle">
-                        I'm <strong>Shashank Shekhar Prakash</strong>, a B.Tech CSE student and Web Developer focused on clean architecture, responsive CSS Grid systems, and thoughtful JavaScript interactions.
+                        I'm <strong>Shashank Shekhar Prakash</strong>, a B.Tech CSE student at VIT Bhopal (CGPA 8.39) with hands-on full-stack internship experience and 14+ shipped projects spanning the MERN stack, REST APIs, JWT authentication, and real-time Socket.IO features.
                     </p>
 
                     <div class="hero-cta-group">
                         <a href="#projects-section" class="btn btn--primary">
-                            <span>Explore Projects</span>
+                            <span>Explore 14 Projects</span>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
                             </svg>
@@ -153,17 +160,20 @@
                             </svg>
                             <span>GitHub</span>
                         </a>
+                        <a href="https://www.linkedin.com/in/shashank-shekhar-prakash/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" aria-label="LinkedIn Profile">
+                            <span>LinkedIn ↗</span>
+                        </a>
                     </div>
 
                     <div class="hero-metrics" aria-label="Developer Highlights">
                         <div class="metric-item">
-                            <span class="metric-value">08+</span>
+                            <span class="metric-value">14+</span>
                             <span class="metric-label">Shipped Projects</span>
                         </div>
                         <div class="metric-divider" aria-hidden="true"></div>
                         <div class="metric-item">
-                            <span class="metric-value">11+</span>
-                            <span class="metric-label">Core Technologies</span>
+                            <span class="metric-value">8.39</span>
+                            <span class="metric-label">CGPA · VIT Bhopal</span>
                         </div>
                         <div class="metric-divider" aria-hidden="true"></div>
                         <div class="metric-item">
@@ -174,22 +184,37 @@
                 </div>
 
                 <div class="hero-visual">
-                    <div class="profile-card spotlight-card">
-                        <div class="profile-card__frame">
-                            <img
-                                src="screenshots/mypic.jpg"
-                                alt="Portrait of Shashank Shekhar Prakash"
-                                class="profile-image"
-                                width="320"
-                                height="320"
-                            >
-                        </div>
-                        <div class="profile-card__meta">
-                            <div>
-                                <p class="profile-card__name">Shashank S. Prakash</p>
-                                <p class="profile-card__role">Front-End &amp; CSE Builder</p>
+                    <div class="hero-3d-stage">
+                        <div class="hero-orbit-ring" aria-hidden="true"></div>
+                        <div class="hero-orbit-ring hero-orbit-ring--outer" aria-hidden="true"></div>
+
+                        <div class="profile-card spotlight-card profile-card--3d tilt-3d" data-tilt-max="11">
+                            <span class="hero-floating-chip hero-floating-chip--top">MERN · Next.js · Socket.IO</span>
+                            <span class="hero-floating-chip hero-floating-chip--bottom">AWS · Docker · CI/CD</span>
+                            <div class="profile-card__frame">
+                                <img
+                                    src="screenshots/mypic.jpg"
+                                    alt="Portrait of Shashank Shekhar Prakash"
+                                    class="profile-image"
+                                    width="320"
+                                    height="320"
+                                >
                             </div>
-                            <span class="profile-card__tag">IND · IST</span>
+                            <div class="profile-card__meta">
+                                <div>
+                                    <p class="profile-card__name">Shashank S. Prakash</p>
+                                    <p class="profile-card__role">Full-Stack Web Developer</p>
+                                </div>
+                                <span class="profile-card__tag">CGPA · 8.39</span>
+                            </div>
+                        </div>
+
+                        <div class="hero-core-dock tilt-3d" data-tilt-max="6">
+                            <canvas id="hero-core-canvas" class="hero-core-canvas" aria-label="Interactive polyhedron — drag to rotate"></canvas>
+                            <div class="hero-core-dock__meta">
+                                <span class="hero-core-dock__title">Interactive Core</span>
+                                <span class="hero-core-dock__hint">Drag sphere to spin ↻</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -201,42 +226,95 @@
         ========================== -->
         <section id="skills-section" class="skills-section reveal-section">
             <div class="section-header">
-                <span class="section-eyebrow">01 / Capabilities</span>
+                <span class="section-eyebrow">01 / Technical Skills</span>
                 <h2 class="section-title">Technical Arsenal</h2>
                 <p class="section-description">
-                    A balanced toolkit spanning semantic markup, modern layout engineering, client-side architecture, and design systems.
+                    Skills across MERN stack, Next.js, real-time WebSockets, AWS cloud &amp; DevOps pipelines, and AI fundamentals. Drag the sphere to explore.
                 </p>
             </div>
 
-            <div class="skills-categories">
-                <div class="skill-group spotlight-card">
-                    <h3 class="skill-group__title">Frontend &amp; UI</h3>
-                    <ul class="skills-list">
-                        <li class="skill-item"><span class="skill-dot"></span>HTML5</li>
-                        <li class="skill-item"><span class="skill-dot"></span>CSS3 / Grid</li>
-                        <li class="skill-item"><span class="skill-dot"></span>React.js</li>
-                        <li class="skill-item"><span class="skill-dot"></span>Figma</li>
-                    </ul>
+            <div class="skills-3d-layout">
+                <div class="skills-categories">
+                    <div class="skill-group spotlight-card tilt-3d" data-tilt-max="8">
+                        <h3 class="skill-group__title">Frontend</h3>
+                        <ul class="skills-list">
+                            <li class="skill-item"><span class="skill-dot"></span>React &amp; Next.js</li>
+                            <li class="skill-item"><span class="skill-dot"></span>Redux / Context API</li>
+                            <li class="skill-item"><span class="skill-dot"></span>HTML5 &amp; CSS3</li>
+                            <li class="skill-item"><span class="skill-dot"></span>Tailwind CSS</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-group spotlight-card tilt-3d" data-tilt-max="8">
+                        <h3 class="skill-group__title">Backend &amp; Databases</h3>
+                        <ul class="skills-list">
+                            <li class="skill-item"><span class="skill-dot"></span>Node.js &amp; Express.js</li>
+                            <li class="skill-item"><span class="skill-dot"></span>MongoDB &amp; Mongoose</li>
+                            <li class="skill-item"><span class="skill-dot"></span>REST APIs &amp; JWT</li>
+                            <li class="skill-item"><span class="skill-dot"></span>Socket.IO &amp; Firebase</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-group spotlight-card tilt-3d" data-tilt-max="8">
+                        <h3 class="skill-group__title">Languages &amp; AI</h3>
+                        <ul class="skills-list">
+                            <li class="skill-item"><span class="skill-dot"></span>JavaScript (ES6+)</li>
+                            <li class="skill-item"><span class="skill-dot"></span>Python</li>
+                            <li class="skill-item"><span class="skill-dot"></span>Java</li>
+                            <li class="skill-item"><span class="skill-dot"></span>GenAI &amp; LLMs (AWS)</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-group spotlight-card tilt-3d" data-tilt-max="8">
+                        <h3 class="skill-group__title">Cloud &amp; DevOps</h3>
+                        <ul class="skills-list">
+                            <li class="skill-item"><span class="skill-dot"></span>AWS (EC2, Lambda, S3)</li>
+                            <li class="skill-item"><span class="skill-dot"></span>Docker</li>
+                            <li class="skill-item"><span class="skill-dot"></span>GitHub Actions CI/CD</li>
+                            <li class="skill-item"><span class="skill-dot"></span>Git &amp; Linux</li>
+                        </ul>
+                    </div>
                 </div>
 
-                <div class="skill-group spotlight-card">
-                    <h3 class="skill-group__title">Languages</h3>
-                    <ul class="skills-list">
-                        <li class="skill-item"><span class="skill-dot"></span>JavaScript</li>
-                        <li class="skill-item"><span class="skill-dot"></span>TypeScript</li>
-                        <li class="skill-item"><span class="skill-dot"></span>Python</li>
-                        <li class="skill-item"><span class="skill-dot"></span>Java</li>
-                    </ul>
+                <div class="skills-sphere-panel spotlight-card">
+                    <div id="skills-3d-sphere" class="skills-3d-sphere" aria-label="Interactive skills constellation"></div>
+                    <p class="skills-sphere-caption">Interactive Tech Sphere — drag to rotate</p>
                 </div>
+            </div>
+        </section>
 
-                <div class="skill-group spotlight-card">
-                    <h3 class="skill-group__title">APIs &amp; Tooling</h3>
-                    <ul class="skills-list">
-                        <li class="skill-item"><span class="skill-dot"></span>RESTful APIs</li>
-                        <li class="skill-item"><span class="skill-dot"></span>GitHub</li>
-                        <li class="skill-item"><span class="skill-dot"></span>Docker</li>
+        <!-- =========================
+             EXPERIENCE, EDUCATION & CERTIFICATIONS
+        ========================== -->
+        <section id="experience-section" class="experience-section reveal-section">
+            <div class="section-header">
+                <span class="section-eyebrow">02 / Background</span>
+                <h2 class="section-title">Experience &amp; Credentials</h2>
+                <p class="section-description">
+                    Hands-on web development internship experience, Computer Science &amp; Engineering academics at VIT Bhopal, and industry certifications.
+                </p>
+            </div>
+
+            <div class="experience-grid">
+                <article class="exp-card spotlight-card tilt-3d" data-tilt-max="6">
+                    <span class="exp-card__eyebrow">May 2026 – Aug 2026 · Remote</span>
+                    <h3 class="exp-card__title">Web Development Intern</h3>
+                    <p class="exp-card__org">The Developers Arena</p>
+                    <ul class="exp-card__list">
+                        <li>Developed full-stack web applications using React, Next.js, Node.js, Express.js, and MongoDB.</li>
+                        <li>Built a full-stack blogging platform with authentication, blog CRUD operations, comments, and likes across the MERN stack.</li>
                     </ul>
-                </div>
+                </article>
+
+                <article class="exp-card spotlight-card tilt-3d" data-tilt-max="6">
+                    <span class="exp-card__eyebrow">Expected May 2028 · CGPA 8.39</span>
+                    <h3 class="exp-card__title">B.Tech. CSE (E-Commerce Tech)</h3>
+                    <p class="exp-card__org">VIT Bhopal University, Bhopal, MP</p>
+                    <ul class="exp-card__list">
+                        <li>Core Member, Software Development Club &amp; Meraki (Design Team) — university-wide event coordination and design.</li>
+                        <li>AWS ML &amp; AI Fundamentals (Jul 2026), NPTEL / IIT Bombay Supply Chain Digitization (Elite 76%), Simplilearn GenAI.</li>
+                    </ul>
+                </article>
             </div>
         </section>
 
@@ -246,80 +324,300 @@
         <section id="projects-section" class="projects-section reveal-section">
             <div class="section-header section-header--split">
                 <div>
-                    <span class="section-eyebrow">02 / Selected Work</span>
+                    <span class="section-eyebrow">03 / Selected Work &amp; GitHub Releases</span>
                     <h2 class="section-title">Featured Projects</h2>
                     <p class="section-description">
-                        Production-minded builds demonstrating layout craft, API integration, state persistence, and interactive logic.
+                        Full-stack MERN &amp; TypeScript applications, real-time platforms, REST APIs, and interactive web builds from <a href="https://github.com/shashank-space" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color); text-decoration: none; font-weight: 600;">github.com/shashank-space</a>.
                     </p>
                 </div>
 
+                <div class="view-mode-switch" role="group" aria-label="Project layout view mode">
+                    <button type="button" class="view-mode-btn is-active" data-view-mode="grid" aria-pressed="true">Grid View</button>
+                    <button type="button" class="view-mode-btn" data-view-mode="carousel" aria-pressed="false">Carousel Stage</button>
+                </div>
+            </div>
+
+            <div class="projects-toolbar">
                 <div class="project-filters" role="group" aria-label="Filter projects by category">
-                    <button type="button" class="filter-btn is-active" data-filter="all">All (8)</button>
+                    <button type="button" class="filter-btn is-active" data-filter="all">All (14)</button>
+                    <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack</button>
+                    <button type="button" class="filter-btn" data-filter="3d-ar">3D &amp; AR</button>
                     <button type="button" class="filter-btn" data-filter="web">Web &amp; UI</button>
                     <button type="button" class="filter-btn" data-filter="api">APIs &amp; Tools</button>
                     <button type="button" class="filter-btn" data-filter="game">Games</button>
                 </div>
             </div>
 
-            <div class="projects-container">
-                <!-- 1. Portfolio -->
-                <article class="project-card project-card--featured spotlight-card" data-category="web" data-project-id="portfolio">
+            <div id="projects-container" class="projects-container">
+                <!-- 01. Amdox ERP System (NEW) -->
+                <article class="project-card project-card--featured spotlight-card tilt-3d" data-category="fullstack" data-project-id="amdox-erp">
                     <div class="project-card__media">
-                        <img src="screenshots/portfolio.png" alt="Personal Portfolio Website screenshot" loading="lazy">
-                        <span class="project-card__badge">Featured</span>
+                        <img src="screenshots/amdox-erp.png" alt="Amdox ERP System executive dashboard screenshot" loading="lazy">
+                        <span class="project-card__badge project-card__badge--new">New · Flagship</span>
                     </div>
                     <div class="project-card__body">
                         <div class="project-card__meta">
                             <span class="project-index">01</span>
                             <div class="project-tags">
-                                <span class="tech-tag">CSS Grid</span>
-                                <span class="tech-tag">Flexbox</span>
-                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">TypeScript</span>
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">MongoDB</span>
+                                <span class="tech-tag">Docker</span>
                             </div>
                         </div>
-                        <h3 class="project-card__title">Personal Portfolio Website</h3>
+                        <h3 class="project-card__title">Amdox ERP System</h3>
                         <p class="project-card__description">
-                            A modern portfolio engineered with CSS Grid, custom design tokens, persistent theme switching, intersection-driven motion, and responsive UX.
+                            Multi-tenant Enterprise Resource Planning platform featuring JWT/RBAC auth, executive KPI analytics, HR &amp; payroll, general ledger, and supply-chain modules.
                         </p>
                         <div class="project-card__actions">
-                            <a href="https://github.com/shashank-space/Advanced-Portfolio-with-CSS-Grid" target="_blank" rel="noopener noreferrer" class="project-card__button">
-                                View Code
+                            <a href="https://amdox-erp-system-vert.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card__demo-btn">
+                                Live Demo ↗
+                            </a>
+                            <a href="https://github.com/shashank-space/Amdox-ERP-System" target="_blank" rel="noopener noreferrer" class="project-card__button">
+                                Code
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                             </a>
-                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/portfolio.png" data-lightbox-title="Personal Portfolio Website" data-lightbox-desc="Responsive CSS Grid portfolio featuring dark/light theming, BEM architecture, and interactive filtering.">
+                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/amdox-erp.png" data-lightbox-title="Amdox ERP System" data-lightbox-desc="Full-stack TypeScript ERP (React, MUI, Redux Toolkit, Recharts, Express, MongoDB, Docker) deployed on Vercel.">
                                 Preview
                             </button>
-                            <button type="button" class="project-like-btn" data-like-id="portfolio" aria-label="Like Personal Portfolio Website">
+                            <button type="button" class="project-like-btn" data-like-id="amdox-erp" aria-label="Like Amdox ERP System">
                                 ♥ <span class="like-count">0</span>
                             </button>
                         </div>
                     </div>
                 </article>
 
-                <!-- 2. Task Manager -->
-                <article class="project-card spotlight-card" data-category="web" data-project-id="task-manager">
+                <!-- 02. ARFaceFilters (NEW) -->
+                <article class="project-card project-card--featured spotlight-card tilt-3d" data-category="3d-ar" data-project-id="ar-face-filters">
                     <div class="project-card__media">
-                        <img src="screenshots/Task Manager.png" alt="Smart Task Manager screenshot" loading="lazy">
+                        <img src="screenshots/ar-face-filters.png" alt="ARFaceFilters Unity AR eyewear virtual try-on screenshot" loading="lazy">
+                        <span class="project-card__badge project-card__badge--new">New · AR</span>
                     </div>
                     <div class="project-card__body">
                         <div class="project-card__meta">
                             <span class="project-index">02</span>
                             <div class="project-tags">
+                                <span class="tech-tag">Unity</span>
+                                <span class="tech-tag">C#</span>
+                                <span class="tech-tag">MediaPipe</span>
+                            </div>
+                        </div>
+                        <h3 class="project-card__title">ARFaceFilters — AR Virtual Try-On</h3>
+                        <p class="project-card__description">
+                            Unity-based augmented reality eyewear virtual try-on powered by MediaPipe Face Landmarker for real-time facial landmark tracking and eyewear overlays.
+                        </p>
+                        <div class="project-card__actions">
+                            <a href="https://github.com/shashank-space/ARFaceFilters" target="_blank" rel="noopener noreferrer" class="project-card__button">
+                                View Code
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/ar-face-filters.png" data-lightbox-title="ARFaceFilters — AR Eyewear Try-On" data-lightbox-desc="Real-time webcam face tracking and interactive eyewear switching in Unity + C# + MediaPipe.">
+                                Preview
+                            </button>
+                            <button type="button" class="project-like-btn" data-like-id="ar-face-filters" aria-label="Like ARFaceFilters">
+                                ♥ <span class="like-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 03. Advanced Social Media Platform (NEW) -->
+                <article class="project-card spotlight-card tilt-3d" data-category="fullstack" data-project-id="social-platform">
+                    <div class="project-card__media">
+                        <img src="screenshots/social-platform.svg" alt="Advanced Social Media Platform preview" loading="lazy">
+                        <span class="project-card__badge">MERN · Real-Time</span>
+                    </div>
+                    <div class="project-card__body">
+                        <div class="project-card__meta">
+                            <span class="project-index">03</span>
+                            <div class="project-tags">
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Socket.IO</span>
+                                <span class="tech-tag">MongoDB</span>
+                            </div>
+                        </div>
+                        <h3 class="project-card__title">Advanced Social Media Platform</h3>
+                        <p class="project-card__description">
+                            Full-stack MERN social network with Socket.IO real-time messaging, instant notifications, post feeds, comments, user profiles, and JWT-protected routes.
+                        </p>
+                        <div class="project-card__actions">
+                            <a href="https://github.com/shashank-space/Advanced-Social-Media-Platform" target="_blank" rel="noopener noreferrer" class="project-card__button">
+                                View Code
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/social-platform.svg" data-lightbox-title="Advanced Social Media Platform" data-lightbox-desc="MERN + Socket.IO platform featuring live chat, notifications, dark/light themes, and JWT authentication.">
+                                Preview
+                            </button>
+                            <button type="button" class="project-like-btn" data-like-id="social-platform" aria-label="Like Advanced Social Media Platform">
+                                ♥ <span class="like-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 04. Full-Stack Blogging Platform (NEW) -->
+                <article class="project-card spotlight-card tilt-3d" data-category="fullstack" data-project-id="blogging-platform">
+                    <div class="project-card__media">
+                        <img src="screenshots/blogging-platform.svg" alt="Full-Stack Blogging Platform preview" loading="lazy">
+                    </div>
+                    <div class="project-card__body">
+                        <div class="project-card__meta">
+                            <span class="project-index">04</span>
+                            <div class="project-tags">
+                                <span class="tech-tag">MERN</span>
+                                <span class="tech-tag">JWT</span>
+                                <span class="tech-tag">Tailwind</span>
+                            </div>
+                        </div>
+                        <h3 class="project-card__title">Full-Stack Blogging Platform</h3>
+                        <p class="project-card__description">
+                            MERN publishing platform supporting authenticated article authoring, image uploads, comments, likes, keyword search, and creator analytics dashboards.
+                        </p>
+                        <div class="project-card__actions">
+                            <a href="https://github.com/shashank-space/Full-Stack-Blogging-Platform" target="_blank" rel="noopener noreferrer" class="project-card__button">
+                                View Code
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/blogging-platform.svg" data-lightbox-title="Full-Stack Blogging Platform" data-lightbox-desc="MERN stack editorial platform with image uploads, JWT auth, comments, and dashboard analytics.">
+                                Preview
+                            </button>
+                            <button type="button" class="project-like-btn" data-like-id="blogging-platform" aria-label="Like Full-Stack Blogging Platform">
+                                ♥ <span class="like-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 05. ShopSphere — E-Commerce React Frontend (NEW) -->
+                <article class="project-card spotlight-card tilt-3d" data-category="web" data-project-id="ecommerce-react">
+                    <div class="project-card__media">
+                        <img src="screenshots/ecommerce-react.jpg" alt="ShopSphere E-Commerce React Application screenshot" loading="lazy">
+                    </div>
+                    <div class="project-card__body">
+                        <div class="project-card__meta">
+                            <span class="project-index">05</span>
+                            <div class="project-tags">
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Context API</span>
+                                <span class="tech-tag">Tailwind</span>
+                            </div>
+                        </div>
+                        <h3 class="project-card__title">ShopSphere — E-Commerce App</h3>
+                        <p class="project-card__description">
+                            Responsive React storefront featuring product catalog search, category filters, Context API cart state, protected checkout routes, and lazy loading.
+                        </p>
+                        <div class="project-card__actions">
+                            <a href="https://ecommerce-frontend-livid-xi-91.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card__demo-btn">
+                                Live Demo ↗
+                            </a>
+                            <a href="https://github.com/shashank-space/-E-commerce-Frontend-Application" target="_blank" rel="noopener noreferrer" class="project-card__button">
+                                Code
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/ecommerce-react.jpg" data-lightbox-title="ShopSphere — E-Commerce React App" data-lightbox-desc="React + Vite shopping frontend with protected checkout, lazy loading, and Context API cart.">
+                                Preview
+                            </button>
+                            <button type="button" class="project-like-btn" data-like-id="ecommerce-react" aria-label="Like E-Commerce React Application">
+                                ♥ <span class="like-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 06. Task Management API MongoDB (NEW) -->
+                <article class="project-card spotlight-card tilt-3d" data-category="api fullstack" data-project-id="task-api-mongodb">
+                    <div class="project-card__media">
+                        <img src="screenshots/task-api-mongodb.svg" alt="Task Management API MongoDB preview" loading="lazy">
+                    </div>
+                    <div class="project-card__body">
+                        <div class="project-card__meta">
+                            <span class="project-index">06</span>
+                            <div class="project-tags">
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">Express</span>
+                                <span class="tech-tag">MongoDB</span>
+                            </div>
+                        </div>
+                        <h3 class="project-card__title">Task Management REST API</h3>
+                        <p class="project-card__description">
+                            Secure RESTful Task API built with Express, Mongoose, and JWT authentication supporting full CRUD, pagination, multi-field filtering, and sorting.
+                        </p>
+                        <div class="project-card__actions">
+                            <a href="https://github.com/shashank-space/task-management-api-mongodb" target="_blank" rel="noopener noreferrer" class="project-card__button">
+                                View Code
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/task-api-mongodb.svg" data-lightbox-title="Task Management REST API" data-lightbox-desc="Node.js, Express, MongoDB &amp; JWT backend API with pagination, filtering, and sorting.">
+                                Preview
+                            </button>
+                            <button type="button" class="project-like-btn" data-like-id="task-api-mongodb" aria-label="Like Task Management REST API">
+                                ♥ <span class="like-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 07. Personal Portfolio -->
+                <article class="project-card spotlight-card tilt-3d" data-category="web fullstack" data-project-id="portfolio">
+                    <div class="project-card__media">
+                        <img src="screenshots/portfolio.png" alt="Personal Portfolio Website screenshot" loading="lazy">
+                        <span class="project-card__badge">Full-Stack</span>
+                    </div>
+                    <div class="project-card__body">
+                        <div class="project-card__meta">
+                            <span class="project-index">07</span>
+                            <div class="project-tags">
+                                <span class="tech-tag">HTML5 / CSS3</span>
                                 <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">Node.js</span>
+                            </div>
+                        </div>
+                        <h3 class="project-card__title">Personal Portfolio Website</h3>
+                        <p class="project-card__description">
+                            Interactive full-stack portfolio featuring spatial canvas visuals, card depth tilt, custom Node.js REST API, persistent analytics, and admin inbox.
+                        </p>
+                        <div class="project-card__actions">
+                            <a href="https://github.com/shashank-space/Shashank_Portfolio" target="_blank" rel="noopener noreferrer" class="project-card__button">
+                                View Code
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/portfolio.png" data-lightbox-title="Personal Portfolio Website" data-lightbox-desc="Interactive spatial portfolio with Node.js REST API, persistent analytics, and admin inbox.">
+                                Preview
+                            </button>
+                            <button type="button" class="project-like-btn" data-like-id="portfolio" aria-label="Like Advanced 3D Portfolio">
+                                ♥ <span class="like-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 08. Smart Task Manager -->
+                <article class="project-card spotlight-card tilt-3d" data-category="web" data-project-id="task-manager">
+                    <div class="project-card__media">
+                        <img src="screenshots/Task Manager.png" alt="Smart Task Manager screenshot" loading="lazy">
+                    </div>
+                    <div class="project-card__body">
+                        <div class="project-card__meta">
+                            <span class="project-index">08</span>
+                            <div class="project-tags">
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Analytics</span>
                                 <span class="tech-tag">LocalStorage</span>
-                                <span class="tech-tag">UI</span>
                             </div>
                         </div>
                         <h3 class="project-card__title">Smart Task Manager</h3>
                         <p class="project-card__description">
-                            Productivity task management application featuring clean CRUD workflows, instant filtering, and automatic localStorage state persistence.
+                            Modern React task manager with categories, priorities, due dates, dashboard analytics, instant search, and persistent browser storage.
                         </p>
                         <div class="project-card__actions">
+                            <a href="https://smart-task-manager-phi-ten.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card__demo-btn">
+                                Live Demo ↗
+                            </a>
                             <a href="https://github.com/shashank-space/smart-task-manager" target="_blank" rel="noopener noreferrer" class="project-card__button">
-                                View Code
+                                Code
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                             </a>
-                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/Task Manager.png" data-lightbox-title="Smart Task Manager" data-lightbox-desc="Task tracking app with persistent browser storage and responsive layout.">
+                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/Task Manager.png" data-lightbox-title="Smart Task Manager" data-lightbox-desc="React task tracking app with analytics, priorities, and Vercel deployment.">
                                 Preview
                             </button>
                             <button type="button" class="project-like-btn" data-like-id="task-manager" aria-label="Like Smart Task Manager">
@@ -329,30 +627,30 @@
                     </div>
                 </article>
 
-                <!-- 3. Weather Dashboard -->
-                <article class="project-card spotlight-card" data-category="api" data-project-id="weather-dashboard">
+                <!-- 09. Weather Dashboard -->
+                <article class="project-card spotlight-card tilt-3d" data-category="api" data-project-id="weather-dashboard">
                     <div class="project-card__media">
                         <img src="screenshots/Weather dashboard.png" alt="Weather Dashboard screenshot" loading="lazy">
                     </div>
                     <div class="project-card__body">
                         <div class="project-card__meta">
-                            <span class="project-index">03</span>
+                            <span class="project-index">09</span>
                             <div class="project-tags">
-                                <span class="tech-tag">REST API</span>
+                                <span class="tech-tag">Open-Meteo</span>
+                                <span class="tech-tag">GNews API</span>
                                 <span class="tech-tag">Async JS</span>
-                                <span class="tech-tag">CSS3</span>
                             </div>
                         </div>
                         <h3 class="project-card__title">Weather Dashboard Pro</h3>
                         <p class="project-card__description">
-                            Real-time meteorological dashboard integrating external weather APIs for live city forecasts, conditions, and adaptive visual feedback.
+                            Real-time meteorological dashboard powered by Open-Meteo and GNews APIs with geolocation forecasts, analytics, and favorite cities.
                         </p>
                         <div class="project-card__actions">
                             <a href="https://github.com/shashank-space/weather-dashboard-pro" target="_blank" rel="noopener noreferrer" class="project-card__button">
                                 View Code
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                             </a>
-                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/Weather dashboard.png" data-lightbox-title="Weather Dashboard Pro" data-lightbox-desc="Live weather data dashboard powered by asynchronous REST API fetching.">
+                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/Weather dashboard.png" data-lightbox-title="Weather Dashboard Pro" data-lightbox-desc="Live weather and news telemetry dashboard powered by Open-Meteo and GNews APIs.">
                                 Preview
                             </button>
                             <button type="button" class="project-like-btn" data-like-id="weather-dashboard" aria-label="Like Weather Dashboard Pro">
@@ -362,14 +660,14 @@
                     </div>
                 </article>
 
-                <!-- 4. E-commerce Landing Page -->
-                <article class="project-card spotlight-card" data-category="web" data-project-id="ecommerce-landing">
+                <!-- 10. E-commerce Landing Page -->
+                <article class="project-card spotlight-card tilt-3d" data-category="web" data-project-id="ecommerce-landing">
                     <div class="project-card__media">
                         <img src="screenshots/E-commerse web.png" alt="E-commerce Landing Page screenshot" loading="lazy">
                     </div>
                     <div class="project-card__body">
                         <div class="project-card__meta">
-                            <span class="project-index">04</span>
+                            <span class="project-index">10</span>
                             <div class="project-tags">
                                 <span class="tech-tag">HTML5</span>
                                 <span class="tech-tag">Responsive</span>
@@ -395,14 +693,14 @@
                     </div>
                 </article>
 
-                <!-- 5. Currency Converter -->
-                <article class="project-card spotlight-card" data-category="api" data-project-id="currency-converter">
+                <!-- 11. Currency Converter -->
+                <article class="project-card spotlight-card tilt-3d" data-category="api" data-project-id="currency-converter">
                     <div class="project-card__media">
                         <img src="screenshots/currency convertor.png" alt="Currency Converter screenshot" loading="lazy">
                     </div>
                     <div class="project-card__body">
                         <div class="project-card__meta">
-                            <span class="project-index">05</span>
+                            <span class="project-index">11</span>
                             <div class="project-tags">
                                 <span class="tech-tag">Exchange API</span>
                                 <span class="tech-tag">Fetch</span>
@@ -428,14 +726,14 @@
                     </div>
                 </article>
 
-                <!-- 6. Calculator -->
-                <article class="project-card spotlight-card" data-category="api" data-project-id="calculator">
+                <!-- 12. Calculator -->
+                <article class="project-card spotlight-card tilt-3d" data-category="api" data-project-id="calculator">
                     <div class="project-card__media">
                         <img src="screenshots/Calculator.png" alt="Calculator application screenshot" loading="lazy">
                     </div>
                     <div class="project-card__body">
                         <div class="project-card__meta">
-                            <span class="project-index">06</span>
+                            <span class="project-index">12</span>
                             <div class="project-tags">
                                 <span class="tech-tag">CSS Grid</span>
                                 <span class="tech-tag">JavaScript</span>
@@ -461,14 +759,14 @@
                     </div>
                 </article>
 
-                <!-- 7. Tic Tac Toe -->
-                <article class="project-card spotlight-card" data-category="game" data-project-id="tic-tac-toe">
+                <!-- 13. Tic Tac Toe -->
+                <article class="project-card spotlight-card tilt-3d" data-category="game" data-project-id="tic-tac-toe">
                     <div class="project-card__media">
                         <img src="screenshots/tic-tac-toe.png" alt="Tic Tac Toe game screenshot" loading="lazy">
                     </div>
                     <div class="project-card__body">
                         <div class="project-card__meta">
-                            <span class="project-index">07</span>
+                            <span class="project-index">13</span>
                             <div class="project-tags">
                                 <span class="tech-tag">Game Logic</span>
                                 <span class="tech-tag">DOM</span>
@@ -494,14 +792,14 @@
                     </div>
                 </article>
 
-                <!-- 8. Rock Paper Scissors -->
-                <article class="project-card spotlight-card" data-category="game" data-project-id="rock-paper-scissors">
+                <!-- 14. Rock Paper Scissors -->
+                <article class="project-card spotlight-card tilt-3d" data-category="game" data-project-id="rock-paper-scissors">
                     <div class="project-card__media">
                         <img src="screenshots/rockpaperscisssors.png" alt="Rock Paper Scissors game screenshot" loading="lazy">
                     </div>
                     <div class="project-card__body">
                         <div class="project-card__meta">
-                            <span class="project-index">08</span>
+                            <span class="project-index">14</span>
                             <div class="project-tags">
                                 <span class="tech-tag">JavaScript</span>
                                 <span class="tech-tag">Game UI</span>
@@ -527,6 +825,12 @@
                     </div>
                 </article>
             </div>
+
+            <div id="carousel-3d-controls" class="carousel-3d-controls" hidden>
+                <button type="button" id="carousel-prev" class="carousel-nav-btn" aria-label="Previous project">← Prev</button>
+                <span id="carousel-indicator" class="carousel-indicator">01 / 14</span>
+                <button type="button" id="carousel-next" class="carousel-nav-btn" aria-label="Next project">Next →</button>
+            </div>
         </section>
 
         <!-- =========================
@@ -535,15 +839,39 @@
         ========================== -->
         <section id="gallery-section" class="gallery-section reveal-section">
             <div class="section-header">
-                <span class="section-eyebrow">03 / Visual Archive</span>
+                <span class="section-eyebrow">04 / Visual Archive</span>
                 <h2 class="section-title">Interface Gallery</h2>
                 <p class="section-description">
-                    Click any screen below to inspect it in full-resolution lightbox view with keyboard navigation.
+                    Hover or click any screen below to inspect it in full-resolution lightbox view with keyboard navigation.
                 </p>
             </div>
 
             <div class="gallery-grid">
-                <button type="button" class="gallery-item gallery-item--wide spotlight-card" data-lightbox-src="screenshots/portfolio.png" data-lightbox-title="Portfolio Website" data-lightbox-desc="Flagship CSS Grid portfolio architecture with responsive layout and custom theme tokens.">
+                <button type="button" class="gallery-item gallery-item--wide spotlight-card tilt-3d" data-tilt-max="6" data-lightbox-src="screenshots/amdox-erp.png" data-lightbox-title="Amdox ERP System" data-lightbox-desc="Multi-tenant TypeScript ERP with Executive KPI, HR, Finance, and Supply Chain modules.">
+                    <img src="screenshots/amdox-erp.png" alt="Amdox ERP System interface" loading="lazy">
+                    <span class="gallery-item__overlay">
+                        <h3>Amdox ERP System</h3>
+                        <span class="gallery-item__hint">Inspect Dashboard →</span>
+                    </span>
+                </button>
+
+                <button type="button" class="gallery-item spotlight-card tilt-3d" data-tilt-max="7" data-lightbox-src="screenshots/ecommerce-react.jpg" data-lightbox-title="ShopSphere — E-Commerce React App" data-lightbox-desc="React storefront with search, cart management, and checkout workflow.">
+                    <img src="screenshots/ecommerce-react.jpg" alt="ShopSphere E-Commerce interface" loading="lazy">
+                    <span class="gallery-item__overlay">
+                        <h3>ShopSphere E-Commerce</h3>
+                        <span class="gallery-item__hint">Inspect Storefront →</span>
+                    </span>
+                </button>
+
+                <button type="button" class="gallery-item spotlight-card tilt-3d" data-tilt-max="7" data-lightbox-src="screenshots/social-platform.svg" data-lightbox-title="Advanced Social Media Platform" data-lightbox-desc="MERN + Socket.IO real-time social feed, chat, and notifications.">
+                    <img src="screenshots/social-platform.svg" alt="Social Media Platform interface" loading="lazy">
+                    <span class="gallery-item__overlay">
+                        <h3>Social Media Platform</h3>
+                        <span class="gallery-item__hint">Inspect UI →</span>
+                    </span>
+                </button>
+
+                <button type="button" class="gallery-item gallery-item--wide spotlight-card tilt-3d" data-tilt-max="6" data-lightbox-src="screenshots/portfolio.png" data-lightbox-title="Portfolio Website" data-lightbox-desc="Flagship CSS Grid portfolio architecture with responsive layout and custom theme tokens.">
                     <img src="screenshots/portfolio.png" alt="Portfolio Website interface" loading="lazy">
                     <span class="gallery-item__overlay">
                         <h3>Portfolio Website</h3>
@@ -551,7 +879,23 @@
                     </span>
                 </button>
 
-                <button type="button" class="gallery-item spotlight-card" data-lightbox-src="screenshots/Task Manager.png" data-lightbox-title="Task Manager" data-lightbox-desc="Smart Task Manager with persistent localStorage workflow.">
+                <button type="button" class="gallery-item spotlight-card tilt-3d" data-tilt-max="7" data-lightbox-src="screenshots/ar-face-filters.png" data-lightbox-title="ARFaceFilters AR" data-lightbox-desc="Unity + MediaPipe Face Landmarker AR eyewear virtual try-on.">
+                    <img src="screenshots/ar-face-filters.png" alt="ARFaceFilters interface" loading="lazy">
+                    <span class="gallery-item__overlay">
+                        <h3>ARFaceFilters AR</h3>
+                        <span class="gallery-item__hint">Inspect Unity Scene →</span>
+                    </span>
+                </button>
+
+                <button type="button" class="gallery-item spotlight-card tilt-3d" data-tilt-max="7" data-lightbox-src="screenshots/blogging-platform.svg" data-lightbox-title="Full-Stack Blogging Platform" data-lightbox-desc="MERN stack blogging platform with JWT auth and creator analytics.">
+                    <img src="screenshots/blogging-platform.svg" alt="Blogging Platform interface" loading="lazy">
+                    <span class="gallery-item__overlay">
+                        <h3>Blogging Platform</h3>
+                        <span class="gallery-item__hint">Inspect UI →</span>
+                    </span>
+                </button>
+
+                <button type="button" class="gallery-item spotlight-card tilt-3d" data-tilt-max="7" data-lightbox-src="screenshots/Task Manager.png" data-lightbox-title="Smart Task Manager" data-lightbox-desc="React Task Manager with analytics and persistent localStorage workflow.">
                     <img src="screenshots/Task Manager.png" alt="Task Manager interface" loading="lazy">
                     <span class="gallery-item__overlay">
                         <h3>Task Manager</h3>
@@ -559,7 +903,7 @@
                     </span>
                 </button>
 
-                <button type="button" class="gallery-item spotlight-card" data-lightbox-src="screenshots/Weather dashboard.png" data-lightbox-title="Weather Dashboard" data-lightbox-desc="Real-time weather forecasting dashboard with live API telemetry.">
+                <button type="button" class="gallery-item spotlight-card tilt-3d" data-tilt-max="7" data-lightbox-src="screenshots/Weather dashboard.png" data-lightbox-title="Weather Dashboard Pro" data-lightbox-desc="Real-time weather forecasting dashboard with live Open-Meteo API telemetry.">
                     <img src="screenshots/Weather dashboard.png" alt="Weather Dashboard interface" loading="lazy">
                     <span class="gallery-item__overlay">
                         <h3>Weather Dashboard</h3>
@@ -567,15 +911,15 @@
                     </span>
                 </button>
 
-                <button type="button" class="gallery-item gallery-item--wide spotlight-card" data-lightbox-src="screenshots/E-commerse web.png" data-lightbox-title="E-commerce Landing Page" data-lightbox-desc="Responsive product storefront landing page design.">
+                <button type="button" class="gallery-item spotlight-card tilt-3d" data-tilt-max="7" data-lightbox-src="screenshots/E-commerse web.png" data-lightbox-title="E-commerce Landing Page" data-lightbox-desc="Responsive product storefront landing page design.">
                     <img src="screenshots/E-commerse web.png" alt="E-commerce Website interface" loading="lazy">
                     <span class="gallery-item__overlay">
-                        <h3>E-commerce Landing Page</h3>
+                        <h3>E-commerce Landing</h3>
                         <span class="gallery-item__hint">Inspect UI →</span>
                     </span>
                 </button>
 
-                <button type="button" class="gallery-item spotlight-card" data-lightbox-src="screenshots/currency convertor.png" data-lightbox-title="Currency Converter" data-lightbox-desc="Live currency exchange converter with dynamic flag updates.">
+                <button type="button" class="gallery-item spotlight-card tilt-3d" data-tilt-max="7" data-lightbox-src="screenshots/currency convertor.png" data-lightbox-title="Currency Converter" data-lightbox-desc="Live currency exchange converter with dynamic flag updates.">
                     <img src="screenshots/currency convertor.png" alt="Currency Converter interface" loading="lazy">
                     <span class="gallery-item__overlay">
                         <h3>Currency Converter</h3>
@@ -583,26 +927,10 @@
                     </span>
                 </button>
 
-                <button type="button" class="gallery-item spotlight-card" data-lightbox-src="screenshots/tic-tac-toe.png" data-lightbox-title="Tic Tac Toe" data-lightbox-desc="Interactive grid game with win-condition highlights.">
+                <button type="button" class="gallery-item spotlight-card tilt-3d" data-tilt-max="7" data-lightbox-src="screenshots/tic-tac-toe.png" data-lightbox-title="Tic Tac Toe" data-lightbox-desc="Interactive grid game with win-condition highlights.">
                     <img src="screenshots/tic-tac-toe.png" alt="Tic Tac Toe interface" loading="lazy">
                     <span class="gallery-item__overlay">
                         <h3>Tic Tac Toe</h3>
-                        <span class="gallery-item__hint">Inspect UI →</span>
-                    </span>
-                </button>
-
-                <button type="button" class="gallery-item spotlight-card" data-lightbox-src="screenshots/rockpaperscisssors.png" data-lightbox-title="Rock Paper Scissors" data-lightbox-desc="Browser arcade game with score tracking.">
-                    <img src="screenshots/rockpaperscisssors.png" alt="Rock Paper Scissors interface" loading="lazy">
-                    <span class="gallery-item__overlay">
-                        <h3>Rock Paper Scissors</h3>
-                        <span class="gallery-item__hint">Inspect UI →</span>
-                    </span>
-                </button>
-
-                <button type="button" class="gallery-item spotlight-card" data-lightbox-src="screenshots/Calculator.png" data-lightbox-title="Calculator" data-lightbox-desc="Grid-based calculator with arithmetic operations.">
-                    <img src="screenshots/Calculator.png" alt="Calculator interface" loading="lazy">
-                    <span class="gallery-item__overlay">
-                        <h3>Calculator</h3>
                         <span class="gallery-item__hint">Inspect UI →</span>
                     </span>
                 </button>
@@ -615,14 +943,14 @@
         <section id="contact-section" class="contact-section reveal-section">
             <div class="contact-layout">
                 <div class="contact-info">
-                    <span class="section-eyebrow">04 / Get In Touch</span>
+                    <span class="section-eyebrow">05 / Get In Touch</span>
                     <h2 class="section-title">Let's build something memorable.</h2>
                     <p class="section-description">
-                        Whether you're hiring for a software engineering role, collaborating on a web product, or looking to discuss front-end architecture, my inbox is open.
+                        Seeking a web developer internship to contribute immediately and grow in a fast-paced engineering environment. Reach out for full-stack roles or collaborations.
                     </p>
 
                     <div class="contact-cards">
-                        <div class="contact-card spotlight-card">
+                        <div class="contact-card spotlight-card tilt-3d" data-tilt-max="6">
                             <span class="contact-card__label">Direct Email</span>
                             <div class="contact-card__row">
                                 <a href="mailto:shashankshekharprakash01@gmail.com" class="contact-card__value">
@@ -634,7 +962,17 @@
                             </div>
                         </div>
 
-                        <div class="contact-card spotlight-card">
+                        <div class="contact-card spotlight-card tilt-3d" data-tilt-max="6">
+                            <span class="contact-card__label">LinkedIn</span>
+                            <div class="contact-card__row">
+                                <a href="https://www.linkedin.com/in/shashank-shekhar-prakash/" target="_blank" rel="noopener noreferrer" class="contact-card__value">
+                                    linkedin.com/in/shashank-shekhar-prakash
+                                </a>
+                                <span class="contact-card__arrow" aria-hidden="true">↗</span>
+                            </div>
+                        </div>
+
+                        <div class="contact-card spotlight-card tilt-3d" data-tilt-max="6">
                             <span class="contact-card__label">Open Source &amp; Code</span>
                             <div class="contact-card__row">
                                 <a href="https://github.com/shashank-space" target="_blank" rel="noopener noreferrer" class="contact-card__value">
@@ -725,7 +1063,7 @@
             <div class="footer-brand">
                 <span class="logo-text">Shashank<span class="logo-accent">.</span></span>
                 <p class="footer-text">
-                    © 2026 Shashank Shekhar Prakash. Crafted with HTML5, CSS Grid &amp; JavaScript.
+                    © 2026 Shashank Shekhar Prakash. Crafted with HTML5, CSS3, JavaScript &amp; Node.js.
                 </p>
             </div>
 
@@ -766,8 +1104,10 @@
         </div>
     </div>
 
-    <!-- JavaScript -->
-    <script src="theme-switcher.js"></script>
+    <!-- JavaScript (Three.js CDN + automatic built-in 3D fallback in scene3d.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js" defer></script>
+    <script src="theme-switcher.js" defer></script>
+    <script src="js/scene3d.js" defer></script>
 </body>
 
 </html>

@@ -96,30 +96,47 @@
 }
 
 /* =========================
-   SKILLS GRID
+   SKILLS 3D LAYOUT & GRID
 ========================= */
+
+.skills-3d-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 28px;
+    align-items: center;
+}
 
 .skills-categories {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
 }
 
 .skills-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 10px;
     list-style: none;
 }
 
 /* =========================
-   PROJECTS GRID
+   PROJECTS GRID & CONTROLS
 ========================= */
+
+.projects-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
 
 .projects-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
     gap: 24px;
+    perspective: 1400px;
 }
 
 .project-card {
@@ -136,8 +153,9 @@
 .project-card__actions {
     margin-top: auto;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     padding-top: 20px;
 }
 
@@ -215,6 +233,10 @@
         justify-content: flex-start;
     }
 
+    .skills-3d-layout {
+        grid-template-columns: 1fr;
+    }
+
     .gallery-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -267,6 +289,10 @@
 
     .gallery-item--wide {
         grid-column: span 1;
+    }
+
+    .skills-categories {
+        grid-template-columns: 1fr;
     }
 
     .skills-list {

@@ -1,0 +1,514 @@
+/* =========================================================
+   ADVANCED 3D PORTFOLIO STYLES
+   - Fullscreen 3D WebGL Background Canvas
+   - Glassmorphic Depth Sections
+   - 3D Hologram Hero Stage & Interactive Polyhedron Core
+   - 3D Fibonacci Skill Sphere
+   - Hardware-Accelerated 3D Tilt & Specular Glare
+   - 3D Stage Carousel Mode for Projects
+========================================================= */
+
+/* Full-screen Ambient 3D Canvas */
+.bg-3d-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    display: block;
+}
+
+/* Subtle Depth Glass Surfaces so 3D Space shines through cleanly */
+main section {
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+html.dark-mode main section,
+body.dark-mode main section {
+    background: rgba(17, 17, 22, 0.8);
+}
+
+main section.hero-section {
+    background:
+        radial-gradient(circle at top right, var(--primary-soft), transparent 48%),
+        rgba(255, 255, 255, 0.86);
+}
+
+html.dark-mode main section.hero-section,
+body.dark-mode main section.hero-section {
+    background:
+        radial-gradient(circle at top right, var(--primary-soft), transparent 48%),
+        rgba(17, 17, 22, 0.82);
+}
+
+/* =====================================================
+   3D TILT CARDS & SPECULAR GLARE
+===================================================== */
+
+.tilt-3d {
+    transform-style: preserve-3d;
+    transform: perspective(1100px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+.tilt-3d.is-tilting {
+    transition: transform 0.06s linear, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tilt-3d::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        340px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(255, 255, 255, 0.16),
+        transparent 58%
+    );
+    transition: opacity 0.25s ease;
+    z-index: 3;
+}
+
+.tilt-3d:hover::after {
+    opacity: 1;
+}
+
+/* =====================================================
+   HERO 3D STAGE & HOLOGRAPHIC PROFILE CARD
+===================================================== */
+
+.hero-visual {
+    position: relative;
+    perspective: 1200px;
+}
+
+.hero-3d-stage {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.hero-orbit-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 390px;
+    height: 390px;
+    border-radius: 50%;
+    border: 1px dashed rgba(34, 211, 238, 0.32);
+    transform: translate(-50%, -54%) rotateX(68deg) rotateZ(0deg);
+    pointer-events: none;
+    animation: orbitSpin 20s linear infinite;
+}
+
+.hero-orbit-ring--outer {
+    width: 440px;
+    height: 440px;
+    border-color: rgba(168, 85, 247, 0.24);
+    transform: translate(-50%, -54%) rotateX(72deg) rotateY(18deg);
+    animation: orbitSpinReverse 28s linear infinite;
+}
+
+@keyframes orbitSpin {
+    from {
+        transform: translate(-50%, -54%) rotateX(68deg) rotateZ(0deg);
+    }
+    to {
+        transform: translate(-50%, -54%) rotateX(68deg) rotateZ(360deg);
+    }
+}
+
+@keyframes orbitSpinReverse {
+    from {
+        transform: translate(-50%, -54%) rotateX(72deg) rotateY(18deg) rotateZ(360deg);
+    }
+    to {
+        transform: translate(-50%, -54%) rotateX(72deg) rotateY(18deg) rotateZ(0deg);
+    }
+}
+
+.profile-card--3d {
+    position: relative;
+    z-index: 2;
+    max-width: 350px;
+    overflow: visible;
+}
+
+.profile-card--3d .profile-card__frame {
+    position: relative;
+    transform: translateZ(22px);
+    box-shadow: 0 18px 40px -12px rgba(109, 40, 217, 0.35);
+}
+
+.profile-card--3d .profile-card__meta {
+    transform: translateZ(18px);
+}
+
+.hero-floating-chip {
+    position: absolute;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lg);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    transform: translateZ(44px);
+    pointer-events: none;
+}
+
+.hero-floating-chip--top {
+    top: -12px;
+    right: -12px;
+}
+
+.hero-floating-chip--bottom {
+    bottom: 64px;
+    left: -18px;
+}
+
+.hero-core-dock {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 350px;
+    padding: 10px 14px;
+    border-radius: var(--radius-medium);
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.hero-core-canvas {
+    width: 78px;
+    height: 78px;
+    flex-shrink: 0;
+    cursor: grab;
+    touch-action: none;
+}
+
+.hero-core-canvas:active {
+    cursor: grabbing;
+}
+
+.hero-core-dock__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.hero-core-dock__title {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.hero-core-dock__hint {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent-color);
+}
+
+/* =====================================================
+   3D SKILL SPHERE
+===================================================== */
+
+.skills-sphere-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 360px;
+    padding: 20px;
+    border-radius: var(--radius-large);
+    background:
+        radial-gradient(circle at center, var(--primary-soft), transparent 68%),
+        var(--surface-elevated);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.skills-3d-sphere {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.skills-3d-sphere:active {
+    cursor: grabbing;
+}
+
+.sphere-tag {
+    position: absolute;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--surface-color);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: var(--shadow-sm);
+    pointer-events: none;
+    transition: border-color 0.2s ease;
+}
+
+.sphere-tag--accent {
+    border-color: var(--border-strong);
+    background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft));
+    color: var(--primary-color);
+}
+
+html.dark-mode .sphere-tag--accent,
+body.dark-mode .sphere-tag--accent {
+    color: #e9d5ff;
+}
+
+.skills-sphere-caption {
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* =====================================================
+   3D PROJECT VIEW SWITCHER & CAROUSEL STAGE
+===================================================== */
+
+.view-mode-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--surface-muted);
+}
+
+.view-mode-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.view-mode-btn.is-active {
+    background: var(--main-gradient);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(109, 40, 217, 0.32);
+}
+
+.projects-container.is-carousel-3d {
+    display: block;
+    position: relative;
+    height: 510px;
+    perspective: 1400px;
+    transform-style: preserve-3d;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.projects-container.is-carousel-3d .project-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(370px, 86vw);
+    margin: 0;
+    transform: var(--c3d-transform, translate(-50%, -50%));
+    opacity: var(--c3d-opacity, 1);
+    z-index: var(--c3d-z, 1);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, border-color 0.3s ease;
+    cursor: pointer;
+}
+
+.projects-container.is-carousel-3d .project-card.is-carousel-active {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-lg);
+    cursor: default;
+}
+
+.carousel-3d-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.carousel-3d-controls[hidden] {
+    display: none;
+}
+
+.carousel-nav-btn {
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--surface-elevated);
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.carousel-nav-btn:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+}
+
+.carousel-indicator {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    min-width: 68px;
+    text-align: center;
+}
+
+/* Live Demo Link Button on Deployed Projects */
+.project-card__demo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    background: rgba(16, 185, 129, 0.12);
+    color: #10b981;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.project-card__demo-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(16, 185, 129, 0.2);
+}
+
+.project-card__badge--new {
+    background: linear-gradient(135deg, #06b6d4 0%, #6d28d9 100%);
+}
+
+@media (max-width: 640px) {
+    .hero-floating-chip--top {
+        right: 4px;
+    }
+
+    .hero-floating-chip--bottom {
+        left: 4px;
+    }
+
+    .hero-orbit-ring,
+    .hero-orbit-ring--outer {
+        display: none;
+    }
+
+    .projects-container.is-carousel-3d {
+        height: 490px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-orbit-ring,
+    .hero-orbit-ring--outer {
+        animation: none !important;
+    }
+
+    .tilt-3d {
+        transform: none !important;
+    }
+}
+
+/* =====================================================
+   EXPERIENCE, EDUCATION & CERTIFICATIONS
+===================================================== */
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.exp-card {
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.exp-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-lg);
+}
+
+.exp-card__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.exp-card__title {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.exp-card__org {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.exp-card__list {
+    margin: 4px 0 0 18px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
