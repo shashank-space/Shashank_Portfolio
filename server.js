@@ -541,4 +541,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { server, readDb, mutateDb };
+module.exports = server;
