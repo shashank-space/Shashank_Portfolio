@@ -510,13 +510,18 @@ async function handleStatic(req, res, pathname) {
     }
 }
 
+
 /* =========================
    SERVER BOOTSTRAP
 ========================= */
 
-const server = http.createServer(async (req, res) => {
+async function requestHandler(req, res) {
     try {
-        const parsedUrl = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
+        const parsedUrl = new URL(
+            req.url || "/",
+            `http://${req.headers.host || "localhost"}`
+        );
+
         const pathname = parsedUrl.pathname;
 
         if (pathname.startsWith("/api/")) {
@@ -526,19 +531,31 @@ const server = http.createServer(async (req, res) => {
         }
     } catch (err) {
         console.error("Unhandled request error:", err);
+
         if (!res.headersSent) {
-            sendJson(res, 500, { ok: false, error: "Internal server error." });
+            sendJson(res, 500, {
+                ok: false,
+                error: "Internal server error."
+            });
         }
     }
-});
+}
 
+// Local development server
 if (require.main === module) {
     ensureDbFile().then(() => {
+        const server = http.createServer(requestHandler);
+
         server.listen(PORT, () => {
-            console.log(`Portfolio server running at http://localhost:${PORT}`);
-            console.log(`Admin Inbox available at http://localhost:${PORT}/admin`);
+            console.log(
+                `Portfolio server running at http://localhost:${PORT}`
+            );
+            console.log(
+                `Admin Inbox available at http://localhost:${PORT}/admin`
+            );
         });
     });
 }
 
-module.exports = server;
+// Export the request handler for Vercel
+module.exports = requestHandler;
