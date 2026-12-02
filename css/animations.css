@@ -1,313 +1,114 @@
 /* =========================
-   GLOBAL TRANSITIONS
+   KEYFRAMES
 ========================= */
 
-*{
-    transition:
-        background-color 0.3s ease,
-        color 0.3s ease,
-        border-color 0.3s ease;
-}
-
-/* =========================
-   FADE IN UP ANIMATION
-========================= */
-
-@keyframes fadeInUp{
-
-    from{
-
-        opacity:0;
-
-        transform:
-            translateY(30px);
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
     }
-
-    to{
-
-        opacity:1;
-
-        transform:
-            translateY(0);
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-/* =========================
-   FADE IN ANIMATION
-========================= */
-
-@keyframes fadeIn{
-
-    from{
-        opacity:0;
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
     }
-
-    to{
-        opacity:1;
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
     }
 }
 
-/* =========================
-   SCALE IN ANIMATION
-========================= */
-
-@keyframes scaleIn{
-
-    from{
-
-        opacity:0;
-
-        transform:
-            scale(0.8);
-    }
-
-    to{
-
-        opacity:1;
-
-        transform:
-            scale(1);
-    }
-}
-
-/* =========================
-   BOUNCE ANIMATION
-========================= */
-
-@keyframes bounce{
-
+@keyframes statusPulse {
     0%,
-    100%{
-
-        transform:
-            translateY(0);
+    100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
     }
-
-    50%{
-
-        transform:
-            translateY(-10px);
+    50% {
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
     }
 }
 
-/* =========================
-   ROTATE ANIMATION
-========================= */
-
-@keyframes rotateIn{
-
-    from{
-
-        opacity:0;
-
-        transform:
-            rotate(-20deg);
+@keyframes orbFloat {
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
     }
-
-    to{
-
-        opacity:1;
-
-        transform:
-            rotate(0);
+    50% {
+        transform: translate(24px, -18px) scale(1.06);
     }
 }
 
 /* =========================
-   PROFILE IMAGE ANIMATION
+   AMBIENT & STATUS MOTION
 ========================= */
 
-.profile-image{
-
-    animation:
-        scaleIn 1s ease;
+.status-dot {
+    animation: statusPulse 2.4s ease-in-out infinite;
 }
 
-/* Hover Animation */
+.ambient-orb--one {
+    animation: orbFloat 16s ease-in-out infinite;
+}
 
-.profile-image:hover{
-
-    transform:
-        scale(1.05);
-
-    box-shadow:
-        0 15px 35px rgba(0,0,0,0.2);
+.ambient-orb--two {
+    animation: orbFloat 20s ease-in-out infinite reverse;
 }
 
 /* =========================
-   SECTION ANIMATION
+   SCROLL REVEAL
 ========================= */
 
-section{
+.reveal-section {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-    animation:
-        fadeInUp 0.8s ease;
+.reveal-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hero shows immediately without waiting for scroll */
+.hero-section.reveal-section {
+    opacity: 1;
+    transform: none;
+    animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* =========================
-   PROJECT CARD ANIMATION
+   LIGHTBOX ENTRANCE
 ========================= */
 
-.project-card{
-
-    animation:
-        fadeInUp 0.8s ease forwards;
-
-    opacity:0;
-}
-
-/* Stagger Effect */
-
-.project-card:nth-child(1){
-
-    animation-delay:0.2s;
-}
-
-.project-card:nth-child(2){
-
-    animation-delay:0.4s;
-}
-
-.project-card:nth-child(3){
-
-    animation-delay:0.6s;
-}
-
-/* Hover Animation */
-
-.project-card:hover{
-
-    transform:
-        translateY(-10px);
-
-    box-shadow:
-        0 10px 30px rgba(0,0,0,0.2);
+.lightbox-modal:not([hidden]) .lightbox-dialog {
+    animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* =========================
-   SKILL CARD ANIMATION
+   REDUCED MOTION SUPPORT
 ========================= */
 
-.skill-item{
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 
-    animation:
-        fadeIn 1s ease;
-}
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 
-.skill-item:hover{
-
-    transform:
-        translateY(-8px)
-        scale(1.05);
-}
-
-/* =========================
-   BUTTON ANIMATION
-========================= */
-
-.submit-button,
-.project-card__button,
-#dark-mode-button{
-
-    transition:
-        transform 0.3s ease,
-        opacity 0.3s ease;
-}
-
-.submit-button:hover,
-.project-card__button:hover,
-#dark-mode-button:hover{
-
-    transform:
-        translateY(-3px);
-
-    opacity:0.9;
-}
-
-/* =========================
-   GALLERY IMAGE ANIMATION
-========================= */
-
-.gallery-grid img{
-
-    transition:
-        transform 0.4s ease,
-        box-shadow 0.4s ease;
-}
-
-.gallery-grid img:hover{
-
-    transform:
-        scale(1.05);
-
-    box-shadow:
-        0 10px 25px rgba(0,0,0,0.25);
-}
-
-/* =========================
-   NAVIGATION HOVER EFFECT
-========================= */
-
-.navigation-item a{
-
-    transition:
-        color 0.3s ease;
-}
-
-.navigation-item a:hover{
-
-    color:#06b6d4;
-}
-
-/* =========================
-   DARK MODE BUTTON BOUNCE
-========================= */
-
-#dark-mode-button:hover{
-
-    animation:
-        bounce 0.6s ease;
-}
-
-/* =========================
-   SCROLL REVEAL CLASSES
-========================= */
-
-.hidden{
-
-    opacity:0;
-
-    transform:
-        translateY(40px);
-}
-
-.show{
-
-    opacity:1;
-
-    transform:
-        translateY(0);
-
-    transition:
-        all 0.8s ease;
-}
-
-/* =========================
-   GALLERY TITLE ANIMATION
-========================= */
-
-.gallery-section .section-title{
-
-    animation:
-        rotateIn 1s ease;
-}
-
-/* =========================
-   FOOTER FADE
-========================= */
-
-.portfolio-footer{
-
-    animation:
-        fadeIn 1.2s ease;
+    .reveal-section {
+        opacity: 1;
+        transform: none;
+    }
 }

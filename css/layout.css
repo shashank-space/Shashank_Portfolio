@@ -2,190 +2,293 @@
    MAIN CONTAINER
 ========================= */
 
-.portfolio-main-content{
-    width:90%;
-    max-width:1200px;
-    margin:50px auto;
+.portfolio-main-content {
+    width: min(92%, 1240px);
+    margin: 0 auto;
+    padding: 40px 0 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
 }
 
 /* =========================
-   NAVIGATION LAYOUT
-   FLEXBOX
+   NAVIGATION LAYOUT (FLEXBOX)
 ========================= */
 
-.navigation-bar{
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:20px;
+.navigation-bar {
+    width: min(92%, 1240px);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
 }
 
-.navigation-list{
-    display:flex;
-    align-items:center;
-    gap:30px;
-    list-style:none;
+.navigation-list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
 }
 
-/* =========================
-   ABOUT SECTION
-========================= */
-
-.about-section{
-
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 /* =========================
-   SKILLS SECTION
-   CSS GRID
+   HERO SECTION (CSS GRID)
 ========================= */
 
-.skills-list{
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 48px;
+    align-items: center;
+}
 
-    display:grid;
+.hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
 
-    grid-template-columns:
-        repeat(auto-fit,minmax(180px,1fr));
-    gap:20px;
+.hero-cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.hero-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border-color);
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
 }
 
 /* =========================
-   PROJECTS SECTION
-   ADVANCED CSS GRID
+   SECTION HEADERS
 ========================= */
 
-.projects-container{
+.section-header {
+    margin-bottom: 36px;
+}
 
-    display:grid;
-    grid-template-columns:
-        repeat(
-            auto-fit,minmax(300px,1fr)
-        );
-    gap:2rem;
-    padding:1rem;
+.section-header--split {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
 }
 
 /* =========================
-   PROJECT CARD LAYOUT
+   SKILLS GRID
 ========================= */
 
-.project-card{
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
+.skills-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.skills-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    list-style: none;
 }
 
 /* =========================
-   GALLERY SECTION
-   CSS GRID
+   PROJECTS GRID
 ========================= */
 
-.gallery-grid{
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 24px;
+}
 
-    display:grid;
-    grid-template-columns:
-        repeat(
-            auto-fit,
-            minmax(250px,1fr)
-        );
-    gap:20px;
+.project-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.project-card__actions {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
 }
 
 /* =========================
-   CONTACT FORM LAYOUT
+   BENTO GALLERY GRID
 ========================= */
 
-.contact-form{
-    display:flex;
-    flex-direction:column;
-    gap:12px;
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: 18px;
+}
+
+.gallery-item--wide {
+    grid-column: span 2;
+}
+
+/* =========================
+   CONTACT GRID
+========================= */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.contact-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
 /* =========================
    FOOTER LAYOUT
 ========================= */
 
-.portfolio-footer{
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    gap:10px;
+.footer-inner {
+    width: min(92%, 1240px);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
 }
 
 /* =========================
-   RESPONSIVE DESIGN
+   RESPONSIVE BREAKPOINTS
 ========================= */
 
-@media (max-width:768px){
-
-    /* Navigation */
-
-    .navigation-bar{
-        flex-direction:column;
-        text-align:center;
+@media (max-width: 1024px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
     }
 
-    .navigation-list{
-        flex-direction:column;
-        gap:15px;
+    .hero-visual {
+        order: -1;
+        justify-content: flex-start;
     }
 
-    /* Main Content */
-
-    .portfolio-main-content{
-        width:95%;
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* Projects */
-
-    .projects-container{
-        grid-template-columns:1fr;
-    }
-
-    /* Gallery */
-
-    .gallery-grid{
-        grid-template-columns:1fr;
-    }
-
-    /* Skills */
-
-    .skills-list{
-        grid-template-columns:
-            repeat(
-                2,
-                1fr
-            );
+    .contact-layout {
+        grid-template-columns: 1fr;
     }
 }
 
-/* =========================
-   LARGE SCREEN OPTIMIZATION
-========================= */
-
-@media (min-width:1200px){
-
-    .projects-container{
-
-        grid-template-columns:
-            repeat(
-                3,
-                1fr
-            );
+@media (max-width: 820px) {
+    .navigation-list {
+        position: fixed;
+        top: 72px;
+        left: 4%;
+        right: 4%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 16px;
+        background: var(--surface-elevated);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-medium);
+        box-shadow: var(--shadow-lg);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px) scale(0.98);
+        transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
-    .gallery-grid{
+    .navigation-list.is-open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+    }
+}
 
-        grid-template-columns:
-            repeat(
-                4,
-                1fr
-            );
+@media (max-width: 640px) {
+    .portfolio-main-content {
+        padding: 24px 0 60px;
+        gap: 36px;
+    }
+
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item--wide {
+        grid-column: span 1;
+    }
+
+    .skills-list {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-metrics {
+        gap: 18px;
+    }
+
+    .metric-divider {
+        display: none;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (min-width: 1200px) {
+    .projects-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }

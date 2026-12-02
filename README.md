@@ -1,180 +1,91 @@
-# Advanced Portfolio Website
+# Full-Stack Portfolio Website
 
-A modern, responsive portfolio website built using **HTML5, CSS3, and JavaScript**. This project demonstrates advanced front-end development concepts including CSS Grid, Flexbox, CSS Variables, Animations, Responsive Design, Dark Mode, and BEM methodology.
+A full-stack, responsive portfolio website built with **HTML5, CSS3 (Grid & Flexbox), JavaScript (ES6+), and a zero-dependency Node.js backend**.
 
 ---
 
 ## Features
 
-### Layout & Design
+### Frontend & Design
+* Glassmorphic sticky navigation with collapsible mobile drawer & scroll progress bar
+* Zero-flash Light & Dark mode with `localStorage` and `prefers-color-scheme` support
+* Hero showcase with dynamic greeting, live visit counter, and printable **Resume** (`resume.html`)
+* Filterable **Projects Grid** (`All`, `Web & UI`, `APIs & Tools`, `Games`) with persistent **Like (`♥`)** counters
+* Bento **CSS Grid** Image Gallery wired to an accessible keyboard-navigable **Lightbox Modal**
+* Contact section with one-click email copy, honeypot spam protection, and async submission
 
-* Responsive Design
-* Mobile-Friendly Interface
-* CSS Grid Layout System
-* Flexbox Navigation and Layouts
-* Modern UI Design
-
-### CSS Features
-
-* CSS Variables (Custom Properties)
-* Dark & Light Theme Support
-* CSS Animations
-* CSS Transitions
-* Hover Effects
-* Focus Effects
-* Advanced Selectors
-* Pseudo-elements (`::before`, `::after`)
-* BEM Naming Methodology
-
-### JavaScript Features
-
-* Theme Switcher
-* Local Storage Theme Persistence
-* Smooth Scrolling Navigation
-* Scroll Reveal Animation
-* Active Navigation Highlight
-* Dynamic Greeting Message
-* Interactive Project Cards
-
-### Additional Sections
-
-* About Section
-* Skills Section
-* Projects Section
-* Gallery Section
-* Contact Form
-* Footer Section
-
----
-
-## Technologies Used
-
-* HTML5
-* CSS3
-* JavaScript (ES6)
+### Backend & Owner Inbox (`server.js`)
+* Zero-dependency Node.js HTTP server (`node >= 20`) serving both static assets and REST APIs
+* Pure-Node SMTP & email relay (`lib/mailer.js`) that delivers inquiries directly to `shashankshekharprakash01@gmail.com` (via Gmail SMTP App Password, Resend API, or Formspree fallback)
+* Persistent JSON data store (`data/db.json`) with serialized atomic writes
+* **Contact API** (`POST /api/contact`): validation, sanitization, honeypot detection, IP rate limiting, and direct email delivery
+* **Analytics & Likes API** (`GET /api/portfolio`, `POST /api/visit`, `POST /api/projects/:id/like`)
+* **Owner Admin Dashboard** (`/admin` / `admin.html`): passcode-protected inbox to view, filter, mark read/replied, and delete inquiries
 
 ---
 
 ## Project Structure
 
 ```text
-portfolio-project/
-
+Advanced-Portfolio-with-CSS-Grid/
 │
-├── index.html
+├── index.html          # Main portfolio page
+├── admin.html          # Owner inbox & analytics dashboard
+├── resume.html         # Printable CV / Resume page
+├── server.js           # Full-stack Node.js server & REST API
+├── theme-switcher.js   # Frontend interactivity & API client
+├── admin.js            # Admin dashboard client script
+├── package.json
+├── .env.example
+│
+├── lib/
+│   └── mailer.js       # Direct SMTP, Resend & Formspree email delivery
 │
 ├── css/
-│   ├── main.css
 │   ├── layout.css
+│   ├── main.css
 │   └── animations.css
 │
-├── js/
-│   └── theme-switcher.js
+├── data/
+│   └── db.json         # Persistent visits, project likes & messages
 │
-├── screenshots/
-│   ├── mypic.jpg
-│   ├── calculator.png
-│   ├── currency convertor.png
-│   ├── E-commerse web.png
-│   ├── rockpaperscissors.png
-│   └── tic-tac-toe.png
-│   
-└── README.md
+└── screenshots/        # Portfolio & project screenshots
 ```
 
 ---
 
-## Concepts Demonstrated
+## How to Run Locally
 
-### CSS Grid
+1. Clone or open the project folder.
+2. Copy `.env.example` to `.env` and add your 16-character **Google App Password** in `SMTP_PASS` so contact submissions are sent directly via Gmail SMTP to `shashankshekharprakash01@gmail.com` (without `SMTP_PASS`, the backend uses `FORMSPREE_ENDPOINT` as fallback).
+3. Start the full-stack server:
 
-Used for:
-
-* Skills Layout
-* Projects Layout
-* Gallery Layout
-
-### Flexbox
-
-Used for:
-
-* Navigation Bar
-* Footer
-* Contact Form Layout
-
-### CSS Variables
-
-Used for:
-
-* Theme Management
-* Colors
-* Reusable Design Values
-
-### CSS Animations
-
-Used for:
-
-* Fade-In Effects
-* Scroll Reveal Effects
-* Card Hover Effects
-* Image Hover Effects
-
-### BEM Methodology
-
-Example:
-
-```html
-<div class="project-card project-card--featured">
-
-    <h3 class="project-card__title">
-        Portfolio Website
-    </h3>
-
-</div>
+```bash
+npm start
 ```
 
-* Block → project-card
-* Element → project-card__title
-* Modifier → project-card--featured
+4. Open in your browser:
+   * **Portfolio**: `http://localhost:3000`
+   * **Resume**: `http://localhost:3000/resume`
+   * **Owner Inbox**: `http://localhost:3000/admin` (default passcode: `shashank-admin-2026`)
 
 ---
 
-## How to Run
+## API Endpoints
 
-1. Download or clone the project.
-2. Open the project folder.
-3. Open `index.html` in a browser.
-
-OR
-
-Use VS Code Live Server:
-
-1. Install Live Server Extension.
-2. Right Click `index.html`.
-3. Click **Open with Live Server**.
-
----
-
-## Future Improvements
-
-* Resume Download Button
-* Typing Animation
-* Project Filtering
-* Blog Section
-* Backend Contact Form
-* Deployment on GitHub Pages
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/health` | Server health & uptime |
+| `GET` | `/api/portfolio` | Live visit count & project likes |
+| `POST` | `/api/visit` | Increment visit counter |
+| `POST` | `/api/projects/:id/like` | Increment project appreciation count |
+| `POST` | `/api/contact` | Validate & store contact inquiry |
+| `GET` | `/api/messages` | List messages & analytics (`x-admin-key` required) |
+| `PATCH` | `/api/messages/:id` | Update message status (`unread`, `read`, `replied`) |
+| `DELETE` | `/api/messages/:id` | Delete a message (`x-admin-key` required) |
 
 ---
 
 ## Author
 
-**Shashank Shekhar Prakash**
-
-GitHub:
-https://github.com/shashank-space
-
----
-
-## License
-
-This project is created for educational and portfolio purposes.
+**Shashank Shekhar Prakash** — [GitHub](https://github.com/shashank-space)

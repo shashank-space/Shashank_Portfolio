@@ -4,411 +4,715 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Shashank Shekhar Prakash — B.Tech CSE student and Front-End / Full-Stack Web Developer crafting responsive, accessible, and high-craft web applications.">
+    <meta name="theme-color" content="#09090b">
 
-    <title>Advanced Portfolio | Shashank Shekhar Prakash</title>
+    <!-- Open Graph -->
+    <meta property="og:title" content="Shashank Shekhar Prakash — Web Developer Portfolio">
+    <meta property="og:description" content="Explore selected web applications, interactive UI engineering, and full-stack projects by Shashank Shekhar Prakash.">
+    <meta property="og:type" content="website">
+
+    <title>Shashank Shekhar Prakash — Creative Web Developer</title>
+
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='700' font-size='28'%3ES%3C/text%3E%3C/svg%3E">
+
+    <!-- Preconnect & Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+
+    <!-- Prevent Theme Flash Before Paint -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (saved === "dark" || (!saved && prefersDark)) {
+                    document.documentElement.classList.add("dark-mode");
+                }
+            } catch (e) {}
+        })();
+    </script>
 
     <!-- CSS Files -->
     <link rel="stylesheet" href="css/layout.css">
-    <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Ambient Background Glow -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-orb ambient-orb--one"></div>
+        <div class="ambient-orb ambient-orb--two"></div>
+    </div>
 
     <!-- =========================
-         HEADER
+         HEADER & NAVIGATION
     ========================== -->
+    <header class="portfolio-header" id="top">
+        <nav class="navigation-bar" aria-label="Primary Navigation">
+            <a href="#top" class="portfolio-logo" aria-label="Shashank Shekhar Prakash Home">
+                <span class="logo-mark" aria-hidden="true">S</span>
+                <span class="logo-text">Shashank<span class="logo-accent">.</span></span>
+            </a>
 
-    <header class="portfolio-header">
-
-        <nav class="navigation-bar">
-
-            <div class="portfolio-logo">
-                <h1>Shashank Shekhar Prakash</h1>
-            </div>
-
-            <ul class="navigation-list">
-
+            <ul class="navigation-list" id="primary-navigation">
                 <li class="navigation-item">
                     <a href="#about-section">About</a>
                 </li>
-
                 <li class="navigation-item">
                     <a href="#skills-section">Skills</a>
                 </li>
-
                 <li class="navigation-item">
                     <a href="#projects-section">Projects</a>
                 </li>
-
                 <li class="navigation-item">
                     <a href="#gallery-section">Gallery</a>
                 </li>
-
                 <li class="navigation-item">
                     <a href="#contact-section">Contact</a>
                 </li>
-
             </ul>
 
-            <button id="dark-mode-button">
-                🌙 Dark Mode
-            </button>
+            <div class="header-actions">
+                <button
+                    id="dark-mode-button"
+                    type="button"
+                    class="theme-toggle"
+                    aria-label="Toggle color theme"
+                    aria-pressed="false">
+                    <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+                    <span class="theme-toggle__label">Dark</span>
+                </button>
 
+                <button
+                    id="mobile-menu-button"
+                    type="button"
+                    class="mobile-menu-button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="primary-navigation">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
         </nav>
-
     </header>
 
     <!-- =========================
          MAIN CONTENT
     ========================== -->
-
-    <main class="portfolio-main-content">
+    <main id="main-content" class="portfolio-main-content">
 
         <!-- =========================
-             ABOUT SECTION
+             HERO & ABOUT SECTION
         ========================== -->
+        <section id="about-section" class="hero-section reveal-section">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badges">
+                        <span class="status-pill">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            Available for Opportunities
+                        </span>
+                        <span class="greeting-pill" id="dynamic-greeting">Welcome</span>
+                    </div>
 
-        <section id="about-section" class="about-section">
+                    <h1 class="hero-title">
+                        Crafting <span class="gradient-text">high-craft</span> web experiences &amp; interactive interfaces.
+                    </h1>
 
-            <h2 class="section-title">
-                About Me
-            </h2>
+                    <p class="hero-subtitle">
+                        I'm <strong>Shashank Shekhar Prakash</strong>, a B.Tech CSE student and Web Developer focused on clean architecture, responsive CSS Grid systems, and thoughtful JavaScript interactions.
+                    </p>
 
-            <img
-                src="screenshots/mypic.jpg"
-                alt="Profile Image"
-                class="profile-image"
-            >
+                    <div class="hero-cta-group">
+                        <a href="#projects-section" class="btn btn--primary">
+                            <span>Explore Projects</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                            </svg>
+                        </a>
+                        <a href="#contact-section" class="btn btn--secondary">
+                            Let's Talk
+                        </a>
+                        <a href="resume.html" class="btn btn--secondary">
+                            Resume
+                        </a>
+                        <a href="https://github.com/shashank-space" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" aria-label="GitHub Profile">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
+                    </div>
 
-            <div class="about-description">
+                    <div class="hero-metrics" aria-label="Developer Highlights">
+                        <div class="metric-item">
+                            <span class="metric-value">08+</span>
+                            <span class="metric-label">Shipped Projects</span>
+                        </div>
+                        <div class="metric-divider" aria-hidden="true"></div>
+                        <div class="metric-item">
+                            <span class="metric-value">11+</span>
+                            <span class="metric-label">Core Technologies</span>
+                        </div>
+                        <div class="metric-divider" aria-hidden="true"></div>
+                        <div class="metric-item">
+                            <span class="metric-value" id="live-visits-count">—</span>
+                            <span class="metric-label">Live Portfolio Visits</span>
+                        </div>
+                    </div>
+                </div>
 
-                <h3>
-                    Hello! I am Shashank Shekhar Prakash,
-                    a B.Tech CSE student passionate about
-                    Web Development.
-                </h3>
-
-                <p>
-                    I enjoy creating responsive websites,
-                    solving coding problems, and building
-                    real-world projects.
-                </p>
-
+                <div class="hero-visual">
+                    <div class="profile-card spotlight-card">
+                        <div class="profile-card__frame">
+                            <img
+                                src="screenshots/mypic.jpg"
+                                alt="Portrait of Shashank Shekhar Prakash"
+                                class="profile-image"
+                                width="320"
+                                height="320"
+                            >
+                        </div>
+                        <div class="profile-card__meta">
+                            <div>
+                                <p class="profile-card__name">Shashank S. Prakash</p>
+                                <p class="profile-card__role">Front-End &amp; CSE Builder</p>
+                            </div>
+                            <span class="profile-card__tag">IND · IST</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-
         </section>
 
         <!-- =========================
              SKILLS SECTION
         ========================== -->
+        <section id="skills-section" class="skills-section reveal-section">
+            <div class="section-header">
+                <span class="section-eyebrow">01 / Capabilities</span>
+                <h2 class="section-title">Technical Arsenal</h2>
+                <p class="section-description">
+                    A balanced toolkit spanning semantic markup, modern layout engineering, client-side architecture, and design systems.
+                </p>
+            </div>
 
-        <section id="skills-section" class="skills-section">
+            <div class="skills-categories">
+                <div class="skill-group spotlight-card">
+                    <h3 class="skill-group__title">Frontend &amp; UI</h3>
+                    <ul class="skills-list">
+                        <li class="skill-item"><span class="skill-dot"></span>HTML5</li>
+                        <li class="skill-item"><span class="skill-dot"></span>CSS3 / Grid</li>
+                        <li class="skill-item"><span class="skill-dot"></span>React.js</li>
+                        <li class="skill-item"><span class="skill-dot"></span>Figma</li>
+                    </ul>
+                </div>
 
-            <h2 class="section-title">
-                My Skills
-            </h2>
+                <div class="skill-group spotlight-card">
+                    <h3 class="skill-group__title">Languages</h3>
+                    <ul class="skills-list">
+                        <li class="skill-item"><span class="skill-dot"></span>JavaScript</li>
+                        <li class="skill-item"><span class="skill-dot"></span>TypeScript</li>
+                        <li class="skill-item"><span class="skill-dot"></span>Python</li>
+                        <li class="skill-item"><span class="skill-dot"></span>Java</li>
+                    </ul>
+                </div>
 
-            <ul class="skills-list">
-
-                <li class="skill-item">HTML5</li>
-                <li class="skill-item">CSS3</li>
-                <li class="skill-item">JavaScript</li>
-                <li class="skill-item">Java</li>
-                <li class="skill-item">GitHub</li>
-                <li class="skill-item">python</li>
-                <li class="skill-item">typescript</li>
-                <li class="skill-item">React.js</li>
-                <li class="skill-item">Docker</li>
-                <li class="skill-item">Restful APIs</li>
-                <li class="skill-item">figma</li>
-
-
-            </ul>
-
+                <div class="skill-group spotlight-card">
+                    <h3 class="skill-group__title">APIs &amp; Tooling</h3>
+                    <ul class="skills-list">
+                        <li class="skill-item"><span class="skill-dot"></span>RESTful APIs</li>
+                        <li class="skill-item"><span class="skill-dot"></span>GitHub</li>
+                        <li class="skill-item"><span class="skill-dot"></span>Docker</li>
+                    </ul>
+                </div>
+            </div>
         </section>
 
         <!-- =========================
              PROJECTS SECTION
         ========================== -->
-
-        <section id="projects-section" class="projects-section">
-
-            <h2 class="section-title">
-                My Projects
-            </h2>
-
-            <div class="projects-container">
-
-                <!-- BEM Example -->
-
-                <div class="project-card project-card--featured">
-
-                    <h3 class="project-card__title">
-                        Personal Portfolio Website
-                    </h3>
-
-                    <p class="project-card__description">
-                        A responsive portfolio website
-                        built using HTML, CSS and JavaScript
-                        featuring dark mode, animations,
-                        CSS Grid and Flexbox.
+        <section id="projects-section" class="projects-section reveal-section">
+            <div class="section-header section-header--split">
+                <div>
+                    <span class="section-eyebrow">02 / Selected Work</span>
+                    <h2 class="section-title">Featured Projects</h2>
+                    <p class="section-description">
+                        Production-minded builds demonstrating layout craft, API integration, state persistence, and interactive logic.
                     </p>
-
-                    <a
-                        href="https://github.com/shashank-space/Advanced-Portfolio-with-CSS-Grid"
-                        target="_blank"
-                        class="project-card__button">
-                        View Project
-                    </a>
-
                 </div>
 
-                <div class="project-card">
-
-                    <h3 class="project-card__title">
-                        Task Manager
-                    </h3>
-
-                    <p class="project-card__description">
-                        A responsive task management application
-                        built with modern web technologies and
-                        integrated with local storage for data persistence.
-                    </p>
-
-                    <a
-                        href="https://github.com/shashank-space/smart-task-manager"
-                        target="_blank"
-                        class="project-card__button">
-                        View Project
-                    </a>
-
+                <div class="project-filters" role="group" aria-label="Filter projects by category">
+                    <button type="button" class="filter-btn is-active" data-filter="all">All (8)</button>
+                    <button type="button" class="filter-btn" data-filter="web">Web &amp; UI</button>
+                    <button type="button" class="filter-btn" data-filter="api">APIs &amp; Tools</button>
+                    <button type="button" class="filter-btn" data-filter="game">Games</button>
                 </div>
-
-                <div class="project-card">
-
-                    <h3 class="project-card__title">
-                        Weather Dashboard
-                    </h3>
-
-                    <p class="project-card__description">
-                        A responsive weather dashboard
-                        built with modern web technologies and
-                        integrated with weather APIs for real-time data.
-                    </p>
-
-                    <a
-                        href="https://github.com/shashank-space/weather-dashboard-pro"
-                        target="_blank"
-                        class="project-card__button">
-                        View Project
-                    </a>
-
-                </div>
-
-                <div class="project-card">
-
-                    <h3 class="project-card__title">
-                        E-commerce Landing Page
-                    </h3>
-
-                    <p class="project-card__description">
-                        A responsive e-commerce landing page
-                        built with modern web technologies.
-                    </p>
-
-                    <a
-                        href="https://github.com/shashank-space/E-commerce-Product-Landing-Page"
-                        target="_blank"
-                        class="project-card__button">
-                        View Project
-                    </a>
-
-                </div>
-
-                <div class="project-card">
-
-                    <h3 class="project-card__title">
-                        Currency Converter
-                    </h3>
-
-                    <p class="project-card__description">
-                        Currency conversion application
-                        using exchange rate APIs and
-                        dynamic flag updates.
-                    </p>
-
-                    <a
-                        href="https://github.com/shashank-space/Currency-Converter"
-                        target="_blank"
-                        class="project-card__button">
-                        View Project
-                    </a>
-
-                </div>
-
-                <div class="project-card">
-
-                    <h3 class="project-card__title">
-                        Calculator
-                    </h3>
-
-                    <p class="project-card__description">
-                        A simple calculator application
-                        with basic arithmetic operations.
-                    </p>
-
-                    <a
-                        href="https://github.com/shashank-space/Calculator_Html_CSS_JS"
-                        target="_blank"
-                        class="project-card__button">
-                        View Project
-                    </a>
-
-                </div>
-
-                 <div class="project-card">
-
-                    <h3 class="project-card__title">
-                        Tic Tac Toe
-                    </h3>
-
-                    <p class="project-card__description">
-                        A web-based tic tac toe game
-                        with interactive UI and game logic.
-                    </p>
-
-                    <a
-                        href="https://github.com/shashank-space/Tic-Tac-Toe"
-                        target="_blank"
-                        class="project-card__button">
-                        View Project
-                    </a>
-
-                </div>
-
             </div>
 
+            <div class="projects-container">
+                <!-- 1. Portfolio -->
+                <article class="project-card project-card--featured spotlight-card" data-category="web" data-project-id="portfolio">
+                    <div class="project-card__media">
+                        <img src="screenshots/portfolio.png" alt="Personal Portfolio Website screenshot" loading="lazy">
+                        <span class="project-card__badge">Featured</span>
+                    </div>
+                    <div class="project-card__body">
+                        <div class="project-card__meta">
+                            <span class="project-index">01</span>
+                            <div class="project-tags">
+                                <span class="tech-tag">CSS Grid</span>
+                                <span class="tech-tag">Flexbox</span>
+                                <span class="tech-tag">JavaScript</span>
+                            </div>
+                        </div>
+                        <h3 class="project-card__title">Personal Portfolio Website</h3>
+                        <p class="project-card__description">
+                            A modern portfolio engineered with CSS Grid, custom design tokens, persistent theme switching, intersection-driven motion, and responsive UX.
+                        </p>
+                        <div class="project-card__actions">
+                            <a href="https://github.com/shashank-space/Advanced-Portfolio-with-CSS-Grid" target="_blank" rel="noopener noreferrer" class="project-card__button">
+                                View Code
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/portfolio.png" data-lightbox-title="Personal Portfolio Website" data-lightbox-desc="Responsive CSS Grid portfolio featuring dark/light theming, BEM architecture, and interactive filtering.">
+                                Preview
+                            </button>
+                            <button type="button" class="project-like-btn" data-like-id="portfolio" aria-label="Like Personal Portfolio Website">
+                                ♥ <span class="like-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Task Manager -->
+                <article class="project-card spotlight-card" data-category="web" data-project-id="task-manager">
+                    <div class="project-card__media">
+                        <img src="screenshots/Task Manager.png" alt="Smart Task Manager screenshot" loading="lazy">
+                    </div>
+                    <div class="project-card__body">
+                        <div class="project-card__meta">
+                            <span class="project-index">02</span>
+                            <div class="project-tags">
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">LocalStorage</span>
+                                <span class="tech-tag">UI</span>
+                            </div>
+                        </div>
+                        <h3 class="project-card__title">Smart Task Manager</h3>
+                        <p class="project-card__description">
+                            Productivity task management application featuring clean CRUD workflows, instant filtering, and automatic localStorage state persistence.
+                        </p>
+                        <div class="project-card__actions">
+                            <a href="https://github.com/shashank-space/smart-task-manager" target="_blank" rel="noopener noreferrer" class="project-card__button">
+                                View Code
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/Task Manager.png" data-lightbox-title="Smart Task Manager" data-lightbox-desc="Task tracking app with persistent browser storage and responsive layout.">
+                                Preview
+                            </button>
+                            <button type="button" class="project-like-btn" data-like-id="task-manager" aria-label="Like Smart Task Manager">
+                                ♥ <span class="like-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. Weather Dashboard -->
+                <article class="project-card spotlight-card" data-category="api" data-project-id="weather-dashboard">
+                    <div class="project-card__media">
+                        <img src="screenshots/Weather dashboard.png" alt="Weather Dashboard screenshot" loading="lazy">
+                    </div>
+                    <div class="project-card__body">
+                        <div class="project-card__meta">
+                            <span class="project-index">03</span>
+                            <div class="project-tags">
+                                <span class="tech-tag">REST API</span>
+                                <span class="tech-tag">Async JS</span>
+                                <span class="tech-tag">CSS3</span>
+                            </div>
+                        </div>
+                        <h3 class="project-card__title">Weather Dashboard Pro</h3>
+                        <p class="project-card__description">
+                            Real-time meteorological dashboard integrating external weather APIs for live city forecasts, conditions, and adaptive visual feedback.
+                        </p>
+                        <div class="project-card__actions">
+                            <a href="https://github.com/shashank-space/weather-dashboard-pro" target="_blank" rel="noopener noreferrer" class="project-card__button">
+                                View Code
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/Weather dashboard.png" data-lightbox-title="Weather Dashboard Pro" data-lightbox-desc="Live weather data dashboard powered by asynchronous REST API fetching.">
+                                Preview
+                            </button>
+                            <button type="button" class="project-like-btn" data-like-id="weather-dashboard" aria-label="Like Weather Dashboard Pro">
+                                ♥ <span class="like-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. E-commerce Landing Page -->
+                <article class="project-card spotlight-card" data-category="web" data-project-id="ecommerce-landing">
+                    <div class="project-card__media">
+                        <img src="screenshots/E-commerse web.png" alt="E-commerce Landing Page screenshot" loading="lazy">
+                    </div>
+                    <div class="project-card__body">
+                        <div class="project-card__meta">
+                            <span class="project-index">04</span>
+                            <div class="project-tags">
+                                <span class="tech-tag">HTML5</span>
+                                <span class="tech-tag">Responsive</span>
+                                <span class="tech-tag">Landing UI</span>
+                            </div>
+                        </div>
+                        <h3 class="project-card__title">E-commerce Product Landing</h3>
+                        <p class="project-card__description">
+                            Conversion-focused storefront landing experience showcasing modern product cards, responsive grids, and structured visual hierarchy.
+                        </p>
+                        <div class="project-card__actions">
+                            <a href="https://github.com/shashank-space/E-commerce-Product-Landing-Page" target="_blank" rel="noopener noreferrer" class="project-card__button">
+                                View Code
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/E-commerse web.png" data-lightbox-title="E-commerce Product Landing" data-lightbox-desc="Modern responsive storefront and product showcase page.">
+                                Preview
+                            </button>
+                            <button type="button" class="project-like-btn" data-like-id="ecommerce-landing" aria-label="Like E-commerce Product Landing">
+                                ♥ <span class="like-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. Currency Converter -->
+                <article class="project-card spotlight-card" data-category="api" data-project-id="currency-converter">
+                    <div class="project-card__media">
+                        <img src="screenshots/currency convertor.png" alt="Currency Converter screenshot" loading="lazy">
+                    </div>
+                    <div class="project-card__body">
+                        <div class="project-card__meta">
+                            <span class="project-index">05</span>
+                            <div class="project-tags">
+                                <span class="tech-tag">Exchange API</span>
+                                <span class="tech-tag">Fetch</span>
+                                <span class="tech-tag">DOM</span>
+                            </div>
+                        </div>
+                        <h3 class="project-card__title">Currency Converter</h3>
+                        <p class="project-card__description">
+                            Instant multi-currency conversion utility powered by live exchange-rate APIs with dynamic country flag updates and swap controls.
+                        </p>
+                        <div class="project-card__actions">
+                            <a href="https://github.com/shashank-space/Currency-Converter" target="_blank" rel="noopener noreferrer" class="project-card__button">
+                                View Code
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/currency convertor.png" data-lightbox-title="Currency Converter" data-lightbox-desc="Real-time FX conversion with dynamic country flags.">
+                                Preview
+                            </button>
+                            <button type="button" class="project-like-btn" data-like-id="currency-converter" aria-label="Like Currency Converter">
+                                ♥ <span class="like-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. Calculator -->
+                <article class="project-card spotlight-card" data-category="api" data-project-id="calculator">
+                    <div class="project-card__media">
+                        <img src="screenshots/Calculator.png" alt="Calculator application screenshot" loading="lazy">
+                    </div>
+                    <div class="project-card__body">
+                        <div class="project-card__meta">
+                            <span class="project-index">06</span>
+                            <div class="project-tags">
+                                <span class="tech-tag">CSS Grid</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">Utility</span>
+                            </div>
+                        </div>
+                        <h3 class="project-card__title">Interactive Calculator</h3>
+                        <p class="project-card__description">
+                            Precision arithmetic calculator built with tactile button states, clean CSS Grid alignment, and responsive expression handling.
+                        </p>
+                        <div class="project-card__actions">
+                            <a href="https://github.com/shashank-space/Calculator_Html_CSS_JS" target="_blank" rel="noopener noreferrer" class="project-card__button">
+                                View Code
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/Calculator.png" data-lightbox-title="Interactive Calculator" data-lightbox-desc="Clean arithmetic calculator built with HTML, CSS Grid, and vanilla JavaScript.">
+                                Preview
+                            </button>
+                            <button type="button" class="project-like-btn" data-like-id="calculator" aria-label="Like Interactive Calculator">
+                                ♥ <span class="like-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 7. Tic Tac Toe -->
+                <article class="project-card spotlight-card" data-category="game" data-project-id="tic-tac-toe">
+                    <div class="project-card__media">
+                        <img src="screenshots/tic-tac-toe.png" alt="Tic Tac Toe game screenshot" loading="lazy">
+                    </div>
+                    <div class="project-card__body">
+                        <div class="project-card__meta">
+                            <span class="project-index">07</span>
+                            <div class="project-tags">
+                                <span class="tech-tag">Game Logic</span>
+                                <span class="tech-tag">DOM</span>
+                                <span class="tech-tag">CSS3</span>
+                            </div>
+                        </div>
+                        <h3 class="project-card__title">Tic Tac Toe</h3>
+                        <p class="project-card__description">
+                            Classic strategy game reimagined with crisp state detection, win/draw feedback, instant board reset, and responsive grid controls.
+                        </p>
+                        <div class="project-card__actions">
+                            <a href="https://github.com/shashank-space/Tic-Tac-Toe" target="_blank" rel="noopener noreferrer" class="project-card__button">
+                                View Code
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/tic-tac-toe.png" data-lightbox-title="Tic Tac Toe" data-lightbox-desc="Interactive two-player Tic Tac Toe with win-pattern detection.">
+                                Preview
+                            </button>
+                            <button type="button" class="project-like-btn" data-like-id="tic-tac-toe" aria-label="Like Tic Tac Toe">
+                                ♥ <span class="like-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 8. Rock Paper Scissors -->
+                <article class="project-card spotlight-card" data-category="game" data-project-id="rock-paper-scissors">
+                    <div class="project-card__media">
+                        <img src="screenshots/rockpaperscisssors.png" alt="Rock Paper Scissors game screenshot" loading="lazy">
+                    </div>
+                    <div class="project-card__body">
+                        <div class="project-card__meta">
+                            <span class="project-index">08</span>
+                            <div class="project-tags">
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">Game UI</span>
+                                <span class="tech-tag">Scoreboard</span>
+                            </div>
+                        </div>
+                        <h3 class="project-card__title">Rock Paper Scissors</h3>
+                        <p class="project-card__description">
+                            Fast-paced browser arcade game featuring randomized opponent logic, live score tracking, and responsive feedback states.
+                        </p>
+                        <div class="project-card__actions">
+                            <a href="https://github.com/shashank-space" target="_blank" rel="noopener noreferrer" class="project-card__button">
+                                GitHub Profile
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                            <button type="button" class="project-card__preview-btn" data-lightbox-src="screenshots/rockpaperscisssors.png" data-lightbox-title="Rock Paper Scissors" data-lightbox-desc="Interactive browser game with real-time score tracking.">
+                                Preview
+                            </button>
+                            <button type="button" class="project-like-btn" data-like-id="rock-paper-scissors" aria-label="Like Rock Paper Scissors">
+                                ♥ <span class="like-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
         </section>
 
         <!-- =========================
              IMAGE GALLERY SECTION
-             CSS GRID REQUIREMENT
+             CSS GRID BENTO SHOWCASE
         ========================== -->
-
-        <section id="gallery-section" class="gallery-section">
-
-            <h2 class="section-title">
-                Project Gallery
-            </h2>
+        <section id="gallery-section" class="gallery-section reveal-section">
+            <div class="section-header">
+                <span class="section-eyebrow">03 / Visual Archive</span>
+                <h2 class="section-title">Interface Gallery</h2>
+                <p class="section-description">
+                    Click any screen below to inspect it in full-resolution lightbox view with keyboard navigation.
+                </p>
+            </div>
 
             <div class="gallery-grid">
+                <button type="button" class="gallery-item gallery-item--wide spotlight-card" data-lightbox-src="screenshots/portfolio.png" data-lightbox-title="Portfolio Website" data-lightbox-desc="Flagship CSS Grid portfolio architecture with responsive layout and custom theme tokens.">
+                    <img src="screenshots/portfolio.png" alt="Portfolio Website interface" loading="lazy">
+                    <span class="gallery-item__overlay">
+                        <h3>Portfolio Website</h3>
+                        <span class="gallery-item__hint">Inspect UI →</span>
+                    </span>
+                </button>
 
-            <div class="gallery-item">
-                <img src="screenshots/portfolio.png" alt="Portfolio Website">
-                <h3>Portfolio Website</h3>
+                <button type="button" class="gallery-item spotlight-card" data-lightbox-src="screenshots/Task Manager.png" data-lightbox-title="Task Manager" data-lightbox-desc="Smart Task Manager with persistent localStorage workflow.">
+                    <img src="screenshots/Task Manager.png" alt="Task Manager interface" loading="lazy">
+                    <span class="gallery-item__overlay">
+                        <h3>Task Manager</h3>
+                        <span class="gallery-item__hint">Inspect UI →</span>
+                    </span>
+                </button>
+
+                <button type="button" class="gallery-item spotlight-card" data-lightbox-src="screenshots/Weather dashboard.png" data-lightbox-title="Weather Dashboard" data-lightbox-desc="Real-time weather forecasting dashboard with live API telemetry.">
+                    <img src="screenshots/Weather dashboard.png" alt="Weather Dashboard interface" loading="lazy">
+                    <span class="gallery-item__overlay">
+                        <h3>Weather Dashboard</h3>
+                        <span class="gallery-item__hint">Inspect UI →</span>
+                    </span>
+                </button>
+
+                <button type="button" class="gallery-item gallery-item--wide spotlight-card" data-lightbox-src="screenshots/E-commerse web.png" data-lightbox-title="E-commerce Landing Page" data-lightbox-desc="Responsive product storefront landing page design.">
+                    <img src="screenshots/E-commerse web.png" alt="E-commerce Website interface" loading="lazy">
+                    <span class="gallery-item__overlay">
+                        <h3>E-commerce Landing Page</h3>
+                        <span class="gallery-item__hint">Inspect UI →</span>
+                    </span>
+                </button>
+
+                <button type="button" class="gallery-item spotlight-card" data-lightbox-src="screenshots/currency convertor.png" data-lightbox-title="Currency Converter" data-lightbox-desc="Live currency exchange converter with dynamic flag updates.">
+                    <img src="screenshots/currency convertor.png" alt="Currency Converter interface" loading="lazy">
+                    <span class="gallery-item__overlay">
+                        <h3>Currency Converter</h3>
+                        <span class="gallery-item__hint">Inspect UI →</span>
+                    </span>
+                </button>
+
+                <button type="button" class="gallery-item spotlight-card" data-lightbox-src="screenshots/tic-tac-toe.png" data-lightbox-title="Tic Tac Toe" data-lightbox-desc="Interactive grid game with win-condition highlights.">
+                    <img src="screenshots/tic-tac-toe.png" alt="Tic Tac Toe interface" loading="lazy">
+                    <span class="gallery-item__overlay">
+                        <h3>Tic Tac Toe</h3>
+                        <span class="gallery-item__hint">Inspect UI →</span>
+                    </span>
+                </button>
+
+                <button type="button" class="gallery-item spotlight-card" data-lightbox-src="screenshots/rockpaperscisssors.png" data-lightbox-title="Rock Paper Scissors" data-lightbox-desc="Browser arcade game with score tracking.">
+                    <img src="screenshots/rockpaperscisssors.png" alt="Rock Paper Scissors interface" loading="lazy">
+                    <span class="gallery-item__overlay">
+                        <h3>Rock Paper Scissors</h3>
+                        <span class="gallery-item__hint">Inspect UI →</span>
+                    </span>
+                </button>
+
+                <button type="button" class="gallery-item spotlight-card" data-lightbox-src="screenshots/Calculator.png" data-lightbox-title="Calculator" data-lightbox-desc="Grid-based calculator with arithmetic operations.">
+                    <img src="screenshots/Calculator.png" alt="Calculator interface" loading="lazy">
+                    <span class="gallery-item__overlay">
+                        <h3>Calculator</h3>
+                        <span class="gallery-item__hint">Inspect UI →</span>
+                    </span>
+                </button>
             </div>
-
-            <div class="gallery-item">
-                <img src="screenshots/Task Manager.png" alt="Task Manager">
-                <h3>Task Manager</h3>
-            </div>
-
-            <div class="gallery-item">
-                <img src="screenshots/Weather Dashboard.png" alt="Weather Dashboard">
-                <h3>Weather Dashboard</h3>
-            </div>
-
-            <div class="gallery-item">
-                <img src="screenshots/E-commerse web.png" alt="E-commerce Website">
-                <h3>E-commerce Landing Page</h3>
-            </div>
-
-            <div class="gallery-item">
-                 <img src="screenshots/currency convertor.png" alt="Currency Converter">
-                 <h3>Currency Converter</h3>
-            </div>
-
-            <div class="gallery-item">
-                <img src="screenshots/tic-tac-toe.png" alt="Tic Tac Toe">
-                <h3>Tic Tac Toe</h3>
-            </div>
-
-            <div class="gallery-item">
-                <img src="screenshots/rockpaperscisssors.png" alt="Rock Paper Scissors">
-                <h3>Rock Paper Scissors</h3>
-            </div>
-
-             <div class="gallery-item">
-                <img src="screenshots/Calculator.png" alt="Calculator">
-                <h3>Calculator</h3>
-            </div>
-
-        </div>
-
-</section>
-
         </section>
 
         <!-- =========================
              CONTACT SECTION
         ========================== -->
+        <section id="contact-section" class="contact-section reveal-section">
+            <div class="contact-layout">
+                <div class="contact-info">
+                    <span class="section-eyebrow">04 / Get In Touch</span>
+                    <h2 class="section-title">Let's build something memorable.</h2>
+                    <p class="section-description">
+                        Whether you're hiring for a software engineering role, collaborating on a web product, or looking to discuss front-end architecture, my inbox is open.
+                    </p>
 
-        <section id="contact-section" class="contact-section">
+                    <div class="contact-cards">
+                        <div class="contact-card spotlight-card">
+                            <span class="contact-card__label">Direct Email</span>
+                            <div class="contact-card__row">
+                                <a href="mailto:shashankshekharprakash01@gmail.com" class="contact-card__value">
+                                    shashankshekharprakash01@gmail.com
+                                </a>
+                                <button type="button" id="copy-email-btn" class="copy-btn" aria-label="Copy email address">
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
 
-            <h2 class="section-title">
-                Contact Me
-            </h2>
+                        <div class="contact-card spotlight-card">
+                            <span class="contact-card__label">Open Source &amp; Code</span>
+                            <div class="contact-card__row">
+                                <a href="https://github.com/shashank-space" target="_blank" rel="noopener noreferrer" class="contact-card__value">
+                                    github.com/shashank-space
+                                </a>
+                                <span class="contact-card__arrow" aria-hidden="true">↗</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-            <form
-                action="https://formspree.io/f/mzdwynbp"
-                method="POST"
-                class="contact-form">
+                <form
+                    id="contact-form"
+                    action="/api/contact"
+                    data-fallback-action="https://formspree.io/f/mzdwynbp"
+                    method="POST"
+                    class="contact-form">
 
-                <label for="user-name">
-                    Name
-                </label>
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="website-honeypot">Website</label>
+                        <input type="text" id="website-honeypot" name="website" tabindex="-1" autocomplete="off">
+                    </div>
 
-                <input
-                    type="text"
-                    id="user-name"
-                    name="user-name"
-                    class="form-input"
-                    required
-                >
+                    <div class="form-field">
+                        <label for="user-name">Your Name</label>
+                        <input
+                            type="text"
+                            id="user-name"
+                            name="user-name"
+                            class="form-input"
+                            placeholder="Jane Doe"
+                            autocomplete="name"
+                            minlength="2"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
 
-                <label for="user-email">
-                    Email
-                </label>
+                    <div class="form-field">
+                        <label for="user-email">Email Address</label>
+                        <input
+                            type="email"
+                            id="user-email"
+                            name="user-email"
+                            class="form-input"
+                            placeholder="jane@company.com"
+                            autocomplete="email"
+                            maxlength="160"
+                            required
+                        >
+                    </div>
 
-                <input
-                    type="email"
-                    id="user-email"
-                    name="user-email"
-                    class="form-input"
-                    required
-                >
+                    <div class="form-field">
+                        <label for="user-message">Project Details / Message</label>
+                        <textarea
+                            id="user-message"
+                            name="user-message"
+                            class="form-textarea"
+                            rows="5"
+                            placeholder="Tell me about your project, role, or timeline..."
+                            minlength="10"
+                            maxlength="2500"
+                            required></textarea>
+                    </div>
 
-                <label for="user-message">
-                    Message
-                </label>
+                    <button
+                        type="submit"
+                        id="submit-button"
+                        class="submit-button">
+                        <span class="submit-button__text">Send Message</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
+                        </svg>
+                    </button>
 
-                <textarea
-                    id="user-message"
-                    name="user-message"
-                    class="form-textarea"
-                    rows="5"
-                    required>
-                </textarea>
-
-                <button
-                    type="submit"
-                    class="submit-button">
-                    Send Message
-                </button>
-
-            </form>
-
+                    <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
         </section>
 
     </main>
@@ -416,39 +720,54 @@
     <!-- =========================
          FOOTER
     ========================== -->
-
     <footer class="portfolio-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo-text">Shashank<span class="logo-accent">.</span></span>
+                <p class="footer-text">
+                    © 2026 Shashank Shekhar Prakash. Crafted with HTML5, CSS Grid &amp; JavaScript.
+                </p>
+            </div>
 
-        <p class="footer-text">
-            © 2026 Shashank Shekhar Prakash.
-            Built using HTML, CSS and JavaScript.
-        </p>
-
-        <p>
-
-            <a
-                href="https://github.com/shashank-space"
-                target="_blank"
-                class="footer-link">
-                GitHub
-            </a>
-
-            |
-
-            <a
-                href="mailto:shashankshekharprakash01@gmail.com"
-                class="footer-link">
-                Email
-            </a>
-
-        </p>
-
+            <div class="footer-links">
+                <a href="#about-section" class="footer-link">About</a>
+                <a href="#projects-section" class="footer-link">Projects</a>
+                <a href="resume.html" class="footer-link">Resume</a>
+                <a href="admin.html" class="footer-link">Owner Inbox</a>
+                <a href="https://github.com/shashank-space" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+                <a href="mailto:shashankshekharprakash01@gmail.com" class="footer-link">Email</a>
+            </div>
+        </div>
     </footer>
 
+    <!-- Back to Top Button -->
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Scroll back to top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+        <div class="lightbox-backdrop" data-lightbox-close></div>
+        <div class="lightbox-dialog">
+            <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">
+                ✕
+            </button>
+            <div class="lightbox-media">
+                <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" aria-label="Previous image">‹</button>
+                <img id="lightbox-img" src="" alt="">
+                <button type="button" class="lightbox-nav lightbox-nav--next" id="lightbox-next" aria-label="Next image">›</button>
+            </div>
+            <div class="lightbox-caption">
+                <h3 id="lightbox-title"></h3>
+                <p id="lightbox-desc"></p>
+            </div>
+        </div>
+    </div>
+
     <!-- JavaScript -->
-
     <script src="theme-switcher.js"></script>
-
 </body>
 
 </html>

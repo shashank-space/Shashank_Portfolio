@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume | Shashank Shekhar Prakash</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --paper: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #6d28d9;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 28px 16px 60px;
+        }
+        .toolbar {
+            max-width: 860px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: var(--paper);
+            color: var(--text);
+        }
+        .btn--primary {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: transparent;
+        }
+        .resume-sheet {
+            max-width: 860px;
+            margin: 0 auto;
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 44px 48px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+        }
+        header {
+            border-bottom: 2px solid var(--text);
+            padding-bottom: 18px;
+            margin-bottom: 24px;
+        }
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+        }
+        .role {
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .contact-row {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+        .contact-row a { color: inherit; text-decoration: none; }
+        section { margin-bottom: 22px; }
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+        }
+        .item { margin-bottom: 14px; }
+        .item-head {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-weight: 600;
+        }
+        .item-sub { font-size: 0.88rem; color: var(--muted); }
+        ul { padding-left: 18px; margin-top: 6px; color: var(--muted); font-size: 0.93rem; }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            font-size: 0.93rem;
+        }
+        @media print {
+            body { background: #ffffff; padding: 0; }
+            .toolbar { display: none; }
+            .resume-sheet { border: none; box-shadow: none; padding: 12px 0; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="toolbar">
+        <a href="/" class="btn">← Back to Portfolio</a>
+        <button type="button" class="btn btn--primary" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <article class="resume-sheet">
+        <header>
+            <h1>Shashank Shekhar Prakash</h1>
+            <p class="role">B.Tech Computer Science &amp; Engineering Student · Web Developer</p>
+            <div class="contact-row">
+                <a href="mailto:shashankshekharprakash01@gmail.com">shashankshekharprakash01@gmail.com</a>
+                <span>•</span>
+                <a href="https://github.com/shashank-space" target="_blank" rel="noopener noreferrer">github.com/shashank-space</a>
+            </div>
+        </header>
+
+        <section>
+            <h2>Summary</h2>
+            <p style="color: var(--muted); font-size: 0.95rem;">
+                Computer Science undergraduate passionate about responsive web engineering, CSS Grid &amp; Flexbox layout architecture, RESTful API integrations, and interactive JavaScript applications.
+            </p>
+        </section>
+
+        <section>
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div><strong>Frontend &amp; UI:</strong> HTML5, CSS3, React.js, Figma</div>
+                <div><strong>Languages:</strong> JavaScript, TypeScript, Python, Java</div>
+                <div><strong>APIs &amp; Tooling:</strong> RESTful APIs, GitHub, Docker, Node.js</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Selected Projects</h2>
+            <div class="item">
+                <div class="item-head">
+                    <span>Full-Stack Portfolio Website</span>
+                    <span class="item-sub">HTML5 · CSS Grid · JavaScript · Node.js</span>
+                </div>
+                <ul>
+                    <li>Engineered a responsive portfolio with light/dark design tokens, Bento gallery lightbox, project filtering, and Node.js backend persistence.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-head">
+                    <span>Smart Task Manager</span>
+                    <span class="item-sub">JavaScript · LocalStorage · Responsive UI</span>
+                </div>
+                <ul>
+                    <li>Built a persistent task tracking web application with CRUD operations and client-side state storage.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-head">
+                    <span>Weather Dashboard Pro &amp; Currency Converter</span>
+                    <span class="item-sub">RESTful APIs · Async JavaScript</span>
+                </div>
+                <ul>
+                    <li>Integrated third-party weather and currency exchange APIs with dynamic DOM updates and real-time conversion controls.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-head">
+                    <span>Interactive Web Utilities &amp; Games</span>
+                    <span class="item-sub">E-Commerce Landing · Calculator · Tic Tac Toe · RPS</span>
+                </div>
+                <ul>
+                    <li>Developed modular browser utilities and interactive games demonstrating DOM manipulation and CSS Grid alignment.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <div class="item-head">
+                <span>Bachelor of Technology (B.Tech) in Computer Science &amp; Engineering</span>
+                <span class="item-sub">In Progress</span>
+            </div>
+        </section>
+    </article>
+</body>
+
+</html>
