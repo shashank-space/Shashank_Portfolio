@@ -426,6 +426,22 @@ body.dark-mode .sphere-tag--accent {
     background: linear-gradient(135deg, #06b6d4 0%, #6d28d9 100%);
 }
 
+@media (hover: none), (max-width: 768px) {
+    .projects-container:not(.is-carousel-3d) {
+        perspective: none;
+    }
+
+    .projects-container:not(.is-carousel-3d) .tilt-3d,
+    .gallery-grid .tilt-3d,
+    .experience-grid .tilt-3d,
+    .skills-categories .tilt-3d,
+    .contact-cards .tilt-3d {
+        transform-style: flat;
+        transform: none;
+        will-change: auto;
+    }
+}
+
 @media (max-width: 640px) {
     .hero-floating-chip--top {
         right: 4px;

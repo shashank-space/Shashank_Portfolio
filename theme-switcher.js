@@ -114,6 +114,17 @@ updateGreeting();
 
 const revealSections = document.querySelectorAll(".reveal-section");
 
+function revealVisibleSections() {
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+    revealSections.forEach((section) => {
+        if (section.classList.contains("is-visible")) return;
+        const rect = section.getBoundingClientRect();
+        if (rect.top < viewportHeight - 20 && rect.bottom > 0) {
+            section.classList.add("is-visible");
+        }
+    });
+}
+
 if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(
         (entries, obs) => {
@@ -124,7 +135,7 @@ if ("IntersectionObserver" in window) {
                 }
             });
         },
-        { threshold: 0.12 }
+        { threshold: 0.01, rootMargin: "0px 0px -30px 0px" }
     );
 
     revealSections.forEach((section) => {
@@ -135,6 +146,8 @@ if ("IntersectionObserver" in window) {
 } else {
     revealSections.forEach((section) => section.classList.add("is-visible"));
 }
+
+revealVisibleSections();
 
 /* =========================
    SCROLL PROGRESS, ACTIVE NAV & BACK TO TOP
@@ -170,6 +183,8 @@ function handleScroll() {
         const isMatch = link.getAttribute("href") === `#${activeId}`;
         link.classList.toggle("active", isMatch);
     });
+
+    revealVisibleSections();
 
     isScrollTicking = false;
 }
